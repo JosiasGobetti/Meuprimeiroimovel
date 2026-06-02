@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu Primeiro Imóvel</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #1A6B3C;
+  --green-light: #E8F5EE;
+  --green-mid: #2E9E5B;
+  --green-dark: #0F4526;
+  --red: #C0392B;
+  --red-light: #FDEEEE;
+  --amber: #B7600A;
+  --amber-light: #FEF3E7;
+  --blue: #1B4F8A;
+  --blue-light: #EAF1FB;
+  --text: #1A1A1A;
+  --text-2: #555;
+  --text-3: #888;
+  --border: #E0E0E0;
+  --bg: #F7F7F5;
+  --white: #FFFFFF;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 3px rgba(0,0,0,.08), 0 4px 12px rgba(0,0,0,.04);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+h1,h2,h3,.heading { font-family: 'Sora', sans-serif; }
+
+/* ── TOPO ── */
+.topbar { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 24px; display: flex; align-items: center; justify-content: space-between; height: 56px; position: sticky; top: 0; z-index: 100; }
+.logo { font-family: 'Sora', sans-serif; font-size: 17px; font-weight: 600; color: var(--green); display: flex; align-items: center; gap: 8px; }
+.logo-dot { width: 10px; height: 10px; background: var(--green); border-radius: 50%; }
+.portal-switch { display: flex; gap: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.psw { padding: 6px 16px; font-size: 13px; cursor: pointer; background: var(--white); color: var(--text-2); border: none; font-family: 'DM Sans', sans-serif; transition: all .15s; }
+.psw.active { background: var(--green); color: white; font-weight: 500; }
+.topbar-right { font-size: 13px; color: var(--text-3); }
+
+/* ── PÁGINA ── */
+.page { display: none; } .page.active { display: block; }
+.container { max-width: 820px; margin: 0 auto; padding: 24px 16px; }
+
+/* ── CARDS ── */
+.card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 14px; box-shadow: var(--shadow); }
+.card-title { font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--text-3); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+
+/* ── FORM ── */
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+.field label { font-size: 12px; font-weight: 500; color: var(--text-2); }
+input[type=text], input[type=number], input[type=email], input[type=tel], select {
+  border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px 12px;
+  font-size: 14px; font-family: 'DM Sans', sans-serif; color: var(--text);
+  background: var(--white); outline: none; transition: border .15s;
+}
+input:focus, select:focus { border-color: var(--green); }
+.prefix-wrap { position: relative; }
+.prefix-wrap .pfx { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 13px; color: var(--text-3); pointer-events: none; }
+.prefix-wrap input { padding-left: 30px; }
+.toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.toggle-row:last-child { border-bottom: none; padding-bottom: 0; }
+.toggle-row .lbl { font-size: 14px; color: var(--text); }
+.tog { position: relative; width: 40px; height: 22px; flex-shrink: 0; }
+.tog input { opacity: 0; width: 0; height: 0; }
+.tog-sl { position: absolute; inset: 0; background: #D0D0D0; border-radius: 22px; cursor: pointer; transition: .2s; }
+.tog-sl:before { content: ''; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; background: white; border-radius: 50%; transition: .2s; }
+.tog input:checked + .tog-sl { background: var(--green); }
+.tog input:checked + .tog-sl:before { transform: translateX(18px); }
+.sub-block { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; margin-top: 10px; display: none; }
+.sub-block.on { display: block; }
+.sub-block-title { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--text-3); margin-bottom: 12px; }
+
+/* ── STEPS ── */
+.steps { display: flex; margin-bottom: 24px; position: relative; }
+.step-item { flex: 1; display: flex; flex-direction: column; align-items: center; position: relative; }
+.step-item:not(:last-child)::after { content: ''; position: absolute; top: 14px; left: 50%; width: 100%; height: 1px; background: var(--border); z-index: 0; }
+.step-item.done::after { background: var(--green); }
+.step-circle { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--border); background: var(--white); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: var(--text-3); z-index: 1; position: relative; font-family: 'Sora', sans-serif; transition: all .2s; }
+.step-item.active .step-circle { border-color: var(--green); color: var(--green); }
+.step-item.done .step-circle { background: var(--green); border-color: var(--green); color: white; }
+.step-lbl { font-size: 11px; color: var(--text-3); margin-top: 5px; }
+.step-item.active .step-lbl { color: var(--green); font-weight: 500; }
+
+/* ── BOTÕES ── */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 20px; border-radius: var(--radius-sm); font-size: 14px; font-family: 'DM Sans', sans-serif; font-weight: 500; cursor: pointer; border: none; transition: all .15s; }
+.btn-primary { background: var(--green); color: white; width: 100%; padding: 12px; margin-top: 8px; }
+.btn-primary:hover { background: var(--green-dark); }
+.btn-secondary { background: var(--white); color: var(--text); border: 1px solid var(--border); }
+.btn-secondary:hover { background: var(--bg); }
+.btn-outline-green { background: var(--white); color: var(--green); border: 1px solid var(--green); }
+.btn-outline-green:hover { background: var(--green-light); }
+.back-btn { background: none; border: none; font-size: 13px; color: var(--text-3); cursor: pointer; padding: 0; margin-bottom: 16px; display: flex; align-items: center; gap: 4px; font-family: 'DM Sans', sans-serif; }
+.back-btn:hover { color: var(--text); }
+
+/* ── PILLS ── */
+.pill { font-size: 11px; padding: 3px 10px; border-radius: 20px; display: inline-block; font-weight: 500; }
+.pg { background: var(--green-light); color: var(--green-dark); }
+.pr { background: var(--red-light); color: var(--red); }
+.pa { background: var(--amber-light); color: var(--amber); }
+.pb { background: var(--blue-light); color: var(--blue); }
+.pgy { background: #F0F0EE; color: var(--text-2); }
+
+/* ── FAIXA HINT ── */
+.faixa-hint { font-size: 12px; margin-top: 5px; color: var(--text-3); min-height: 20px; }
+
+/* ── MAPA ── */
+.map-wrap { position: relative; width: 100%; height: 300px; background: #E8F4E8; border-radius: var(--radius); overflow: visible; border: 1px solid var(--border); margin-bottom: 14px; }
+.map-label { position: absolute; top: 10px; left: 14px; font-size: 11px; font-weight: 600; color: var(--green-dark); font-family: 'Sora', sans-serif; }
+.map-street-h { position: absolute; height: 2px; background: #C4D4C4; left: 0; right: 0; }
+.map-street-v { position: absolute; width: 2px; background: #C4D4C4; top: 0; bottom: 0; }
+.bwrap { position: absolute; display: flex; flex-direction: column; align-items: center; cursor: pointer; transform: translate(-50%, -100%); transition: transform .15s; }
+.bwrap:hover { transform: translate(-50%, -110%); z-index: 10; }
+.building { width: 18px; height: 26px; position: relative; }
+.b-roof { width: 60%; height: 28%; position: absolute; top: 0; left: 50%; transform: translateX(-50%); border-radius: 2px 2px 0 0; }
+.b-body { width: 100%; height: 75%; position: absolute; bottom: 0; border-radius: 2px 2px 0 0; }
+.b-windows { position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%); display: grid; grid-template-columns: 1fr 1fr; gap: 2px; width: 10px; }
+.b-win { width: 3px; height: 3px; background: rgba(255,255,255,.65); border-radius: 1px; }
+.bg .b-body { background: var(--green); } .bg .b-roof { background: var(--green-dark); }
+.br .b-body { background: var(--red); } .br .b-roof { background: #922B21; }
+.bname { font-size: 9px; font-weight: 600; text-align: center; color: var(--text); margin-top: 3px; max-width: 64px; line-height: 1.2; }
+.bsub { font-size: 8px; color: var(--text-3); text-align: center; }
+.map-legend { position: absolute; bottom: 10px; right: 12px; background: rgba(255,255,255,.92); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 12px; font-size: 11px; }
+.leg { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; color: var(--text-2); }
+.leg:last-child { margin-bottom: 0; }
+.legb { width: 10px; height: 14px; border-radius: 2px; flex-shrink: 0; }
+
+/* ── PRESSEL ── */
+.pressel { display: none; margin-bottom: 14px; }
+.pressel.on { display: block; }
+.pressel-inner { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.pressel-hero { height: 130px; position: relative; display: flex; align-items: flex-end; padding: 16px; }
+.pressel-hero-art { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.pressel-close-btn { position: absolute; top: 10px; right: 12px; background: rgba(255,255,255,.9); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 4px 12px; font-size: 12px; cursor: pointer; font-family: 'DM Sans', sans-serif; color: var(--text); }
+.pressel-title { font-family: 'Sora', sans-serif; font-size: 18px; font-weight: 600; color: white; position: relative; text-shadow: 0 1px 4px rgba(0,0,0,.4); }
+.pressel-sub { font-size: 13px; color: rgba(255,255,255,.85); position: relative; margin-top: 2px; }
+.pressel-body { padding: 16px 20px; }
+.pressel-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.pinfo { display: flex; flex-direction: column; gap: 2px; }
+.pinfo-label { font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: .05em; color: var(--text-3); }
+.pinfo-val { font-size: 13px; font-weight: 500; color: var(--text); }
+.pressel-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pressel-lazer { font-size: 12px; color: var(--text-2); background: var(--bg); border-radius: var(--radius-sm); padding: 8px 12px; margin-bottom: 12px; }
+
+/* ── RESUMO CLIENTE ── */
+.resumo-card { background: var(--green-light); border: 1px solid #A8D5BA; border-radius: var(--radius); padding: 14px 18px; margin-bottom: 14px; }
+.resumo-nome { font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 600; color: var(--green-dark); margin-bottom: 6px; }
+.resumo-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* ── RESULT SECTION TITLES ── */
+.result-sec { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; padding: 4px 10px; border-radius: var(--radius-sm); display: inline-block; }
+.rg { background: var(--green-light); color: var(--green-dark); }
+.rr { background: var(--red-light); color: var(--red); }
+
+/* ── AÇÕES RESULTADO ── */
+.action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+
+/* ── ANÁLISE CRÉDITO ── */
+.metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.metric { background: var(--bg); border-radius: var(--radius-sm); padding: 12px 14px; }
+.metric-num { font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 600; color: var(--text); }
+.metric-lbl { font-size: 11px; color: var(--text-3); margin-top: 3px; }
+.doc-item { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.doc-item:last-child { border-bottom: none; }
+.doc-chk { width: 18px; height: 18px; border: 1.5px solid var(--border); border-radius: 4px; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--white); transition: all .15s; }
+.doc-chk.on { background: var(--green); border-color: var(--green); }
+.doc-chk.on::after { content: ''; display: block; width: 4px; height: 8px; border-right: 2px solid white; border-bottom: 2px solid white; transform: rotate(45deg) translateY(-1px); }
+.doc-label { font-size: 13px; color: var(--text); }
+.doc-opt { font-size: 11px; color: var(--text-3); }
+.prog-wrap { height: 5px; background: var(--border); border-radius: 3px; margin: 8px 0 4px; }
+.prog-bar { height: 5px; border-radius: 3px; background: var(--green); transition: width .3s; }
+
+/* ── CORRETORES ── */
+.corretor-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 10px; cursor: pointer; transition: border .15s; }
+.corretor-card:hover { border-color: var(--green); }
+.corretor-card.sel { border: 2px solid var(--green); }
+.cor-header { display: flex; align-items: flex-start; gap: 12px; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Sora', sans-serif; font-size: 14px; font-weight: 600; flex-shrink: 0; }
+.av-g { background: var(--green-light); color: var(--green-dark); }
+.av-b { background: var(--blue-light); color: var(--blue); }
+.av-a { background: var(--amber-light); color: var(--amber); }
+.cor-nome { font-size: 14px; font-weight: 500; color: var(--text); }
+.cor-creci { font-size: 12px; color: var(--text-3); margin-top: 1px; }
+.stars { display: flex; gap: 2px; margin-top: 4px; }
+.star { width: 12px; height: 12px; background: #F0A500; clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); }
+.star-e { background: var(--border); }
+.cor-rating { font-size: 13px; font-weight: 600; color: var(--text); font-family: 'Sora', sans-serif; }
+.cor-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.bar-wrap { height: 4px; background: var(--border); border-radius: 3px; margin: 3px 0; }
+.bar-fill { height: 4px; border-radius: 3px; background: var(--green); }
+.metric-bar-label { font-size: 11px; color: var(--text-3); }
+.cor-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+
+/* ── CRM CORRETOR ── */
+.crm-nav { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 18px; gap: 0; background: var(--white); position: sticky; top: 56px; z-index: 50; }
+.crm-tab { padding: 12px 16px; font-size: 13px; color: var(--text-3); cursor: pointer; border-bottom: 2px solid transparent; font-family: 'DM Sans', sans-serif; }
+.crm-tab.active { color: var(--green); border-bottom-color: var(--green); font-weight: 500; }
+.crm-page { display: none; } .crm-page.active { display: block; }
+.pipeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+.pipe-col { background: var(--bg); border-radius: var(--radius-sm); padding: 10px 12px; }
+.pipe-lbl { font-size: 11px; color: var(--text-3); margin-bottom: 4px; }
+.pipe-num { font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 600; color: var(--text); }
+.funnel-bar { height: 26px; border-radius: var(--radius-sm); display: flex; align-items: center; padding: 0 12px; margin-bottom: 5px; font-size: 12px; font-weight: 500; }
+.lead-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.lead-row:last-child { border-bottom: none; }
+.lead-nome { font-size: 13px; font-weight: 500; color: var(--text); }
+.lead-sub { font-size: 12px; color: var(--text-3); margin-top: 1px; }
+.lead-badges { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+.fin-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.fin-row:last-child { border-bottom: none; }
+.fin-label { color: var(--text-2); }
+.fin-val { font-weight: 500; color: var(--text); }
+.fin-red { color: var(--red); font-weight: 500; }
+.fin-green { color: var(--green); font-weight: 500; }
+.perf-bar-item { margin-bottom: 10px; }
+.perf-bar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
+.perf-bar-label { font-size: 12px; color: var(--text-2); }
+.perf-bar-val { font-size: 12px; font-weight: 500; color: var(--text); }
+.perf-bar-track { height: 6px; background: var(--border); border-radius: 3px; }
+.perf-bar-fill { height: 6px; border-radius: 3px; background: var(--green); }
+.tab-sub { display: flex; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 12px; }
+.tab-sub-btn { flex: 1; padding: 7px; font-size: 12px; text-align: center; cursor: pointer; background: var(--bg); color: var(--text-3); border: none; border-right: 1px solid var(--border); font-family: 'DM Sans', sans-serif; }
+.tab-sub-btn:last-child { border-right: none; }
+.tab-sub-btn.active { background: var(--white); color: var(--green); font-weight: 500; }
+.tab-sub-content { display: none; } .tab-sub-content.active { display: block; }
+
+/* ── CONSTRUTORA ── */
+.const-header { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+.const-logo { width: 48px; height: 48px; border-radius: var(--radius-sm); background: var(--amber-light); display: flex; align-items: center; justify-content: center; font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 700; color: var(--amber); }
+.const-emp-card { background: var(--bg); border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 8px; border-left: 3px solid var(--green); }
+.const-emp-nome { font-size: 13px; font-weight: 500; color: var(--text); }
+.const-emp-end { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+.const-emp-stats { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+.const-stat { font-size: 11px; color: var(--text-2); }
+.const-stat strong { font-weight: 500; color: var(--text); }
+.badge-debito { background: var(--red-light); color: var(--red); font-size: 10px; padding: 2px 8px; border-radius: 20px; font-weight: 500; }
+.badge-ok { background: var(--green-light); color: var(--green); font-size: 10px; padding: 2px 8px; border-radius: 20px; font-weight: 500; }
+.cor-table-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.cor-table-row:last-child { border-bottom: none; }
+
+/* ── LANDING ── */
+.landing-page { display: none; } .landing-page.active { display: block; }
+.lnd-hero { text-align: center; padding: 3rem 1.5rem 2rem; }
+.lnd-logo { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--text-2); margin-bottom: 1.5rem; }
+.lnd-logo-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
+.lnd-h1 { font-family: 'Sora', sans-serif; font-size: 28px; font-weight: 600; color: var(--text); line-height: 1.25; margin-bottom: .75rem; }
+.lnd-h1 span { color: var(--green); }
+.lnd-sub { font-size: 14px; color: var(--text-2); max-width: 440px; margin: 0 auto 2rem; line-height: 1.6; }
+.lnd-cities { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; max-width: 480px; margin: 0 auto 1.5rem; }
+.lnd-city { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 12px; cursor: pointer; text-align: center; transition: all .15s; }
+.lnd-city:hover { border-color: var(--green); background: var(--green-light); }
+.lnd-city.sel { border: 2px solid var(--green); background: var(--green-light); }
+.lnd-city.disabled { opacity: .45; cursor: default; pointer-events: none; }
+.lnd-city-icon { font-size: 26px; color: var(--green); margin-bottom: 6px; }
+.lnd-city-name { font-size: 13px; font-weight: 500; color: var(--text); }
+.lnd-city-count { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+.lnd-cta { display: block; width: 100%; max-width: 360px; margin: 0 auto; padding: 13px; background: var(--green); color: var(--white); border: none; border-radius: var(--radius); font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500; cursor: pointer; transition: all .15s; }
+.lnd-cta:hover { background: var(--green-dark); }
+.lnd-cta:disabled { background: var(--border); color: var(--text-3); cursor: default; }
+.lnd-trust { font-size: 12px; color: var(--text-3); margin-top: 12px; text-align: center; }
+/* MAP SCREEN */
+.lnd-map-topbar { display: flex; align-items: center; gap: 10px; padding: 12px 18px; background: var(--white); border-bottom: 1px solid var(--border); }
+.lnd-map-city { font-size: 14px; font-weight: 500; color: var(--text); flex: 1; }
+.lnd-map-pill { font-size: 11px; padding: 3px 10px; border-radius: 20px; background: var(--green-light); color: var(--green-dark); font-weight: 500; }
+.lnd-back { background: none; border: none; font-size: 13px; color: var(--text-2); cursor: pointer; display: flex; align-items: center; gap: 4px; font-family: 'DM Sans', sans-serif; padding: 0; }
+.lnd-back:hover { color: var(--text); }
+.lnd-map-wrap { width: 100%; height: 420px; position: relative; overflow: hidden; }
+.lnd-street-h { position: absolute; height: 3px; background: #C4D4C0; left: 0; right: 0; }
+.lnd-street-v { position: absolute; width: 3px; background: #C4D4C0; top: 0; bottom: 0; }
+.lnd-bwrap { position: absolute; display: flex; flex-direction: column; align-items: center; cursor: pointer; transform: translate(-50%,-100%); transition: transform .15s; z-index: 10; }
+.lnd-bwrap:hover { transform: translate(-50%,-115%); z-index: 15; }
+.lnd-bld { width: 16px; height: 22px; position: relative; }
+.lnd-b-roof { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 60%; height: 26%; border-radius: 2px 2px 0 0; }
+.lnd-b-body { position: absolute; bottom: 0; width: 100%; height: 76%; border-radius: 2px 2px 0 0; }
+.lnd-b-wins { position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%); display: grid; grid-template-columns: 1fr 1fr; gap: 1px; width: 9px; }
+.lnd-b-win { width: 3px; height: 3px; background: rgba(255,255,255,.7); border-radius: 1px; }
+.lnd-bg .lnd-b-body { background: var(--green); } .lnd-bg .lnd-b-roof { background: var(--green-dark); }
+.lnd-br .lnd-b-body { background: var(--red); } .lnd-br .lnd-b-roof { background: #922B21; }
+.lnd-bname { font-size: 9px; font-weight: 500; color: var(--text); text-align: center; margin-top: 2px; max-width: 60px; line-height: 1.2; background: rgba(255,255,255,.82); padding: 1px 4px; border-radius: 3px; }
+.lnd-map-leg { position: absolute; bottom: 10px; right: 12px; background: rgba(255,255,255,.92); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 12px; font-size: 11px; }
+.lnd-leg { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; color: var(--text-2); }
+.lnd-leg:last-child { margin-bottom: 0; }
+.lnd-legdot { width: 10px; height: 14px; border-radius: 2px; flex-shrink: 0; }
+/* CTA STRIP */
+.lnd-strip { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 18px 18px; }
+.lnd-strip-h { font-size: 16px; font-weight: 600; font-family: 'Sora', sans-serif; color: var(--text); margin-bottom: 4px; }
+.lnd-strip-sub { font-size: 13px; color: var(--text-2); margin-bottom: 14px; }
+.lnd-mini-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.lnd-mini-form .full { grid-column: 1/-1; }
+.lnd-flabel { font-size: 12px; font-weight: 500; color: var(--text-2); margin-bottom: 4px; }
+.lnd-toggle-pair { display: flex; gap: 6px; }
+.lnd-tog { flex: 1; padding: 8px 6px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 12px; text-align: center; cursor: pointer; background: var(--white); color: var(--text-2); transition: all .15s; }
+.lnd-tog.on { background: var(--green-light); border-color: var(--green); color: var(--green-dark); font-weight: 500; }
+.lnd-descobrir { display: block; width: 100%; padding: 12px; background: var(--green); color: var(--white); border: none; border-radius: var(--radius); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; margin-top: 12px; transition: all .15s; }
+.lnd-descobrir:hover { background: var(--green-dark); }
+/* EMP LIST */
+.lnd-emp-list { padding: 14px 18px; }
+.lnd-sec { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; padding: 4px 10px; border-radius: 20px; display: inline-block; margin-bottom: 8px; }
+.lnd-sec-g { background: var(--green-light); color: var(--green-dark); }
+.lnd-sec-r { background: var(--red-light); color: var(--red); }
+.lnd-emp-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 8px; cursor: pointer; transition: all .15s; display: flex; align-items: center; gap: 12px; border-left: 3px solid transparent; box-shadow: var(--shadow); }
+.lnd-emp-card:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,0,0,.1); }
+.lnd-emp-card.cg { border-left-color: var(--green); }
+.lnd-emp-card.cr { border-left-color: var(--red); }
+.lnd-mini-bld { width: 16px; height: 22px; position: relative; flex-shrink: 0; }
+.lnd-mb-roof { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 60%; height: 26%; border-radius: 2px 2px 0 0; }
+.lnd-mb-body { position: absolute; bottom: 0; width: 100%; height: 76%; border-radius: 2px 2px 0 0; }
+.lnd-mbg .lnd-mb-body { background: var(--green); } .lnd-mbg .lnd-mb-roof { background: var(--green-dark); }
+.lnd-mbr .lnd-mb-body { background: var(--red); } .lnd-mbr .lnd-mb-roof { background: #922B21; }
+.lnd-emp-info { flex: 1; min-width: 0; }
+.lnd-emp-nome { font-size: 13px; font-weight: 500; color: var(--text); }
+.lnd-emp-sub { font-size: 11px; color: var(--text-3); margin-top: 1px; }
+.lnd-emp-right { text-align: right; flex-shrink: 0; }
+.lnd-emp-val { font-size: 13px; font-weight: 500; color: var(--text); }
+.lnd-emp-tag { font-size: 10px; padding: 2px 7px; border-radius: 20px; display: inline-block; margin-top: 3px; font-weight: 500; }
+.lnd-tag-g { background: var(--green-light); color: var(--green-dark); }
+.lnd-tag-r { background: var(--red-light); color: var(--red); }
+/* PRESSEL BOTTOM SHEET */
+.lnd-pressel { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none; align-items: flex-end; z-index: 200; }
+.lnd-pressel.on { display: flex; }
+.lnd-ps-sheet { background: var(--white); border-radius: var(--radius) var(--radius) 0 0; width: 100%; max-height: 85vh; overflow-y: auto; }
+.lnd-ps-hero { height: 130px; position: relative; display: flex; align-items: flex-end; padding: 16px; }
+.lnd-ps-art { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 5px; opacity: .35; }
+.lnd-ps-close { position: absolute; top: 10px; right: 12px; background: rgba(255,255,255,.9); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 5px 12px; font-size: 12px; cursor: pointer; font-family: 'DM Sans', sans-serif; color: var(--text); }
+.lnd-ps-nome { font-family: 'Sora', sans-serif; font-size: 18px; font-weight: 600; color: white; position: relative; text-shadow: 0 1px 4px rgba(0,0,0,.4); }
+.lnd-ps-sub-txt { font-size: 12px; color: rgba(255,255,255,.85); position: relative; margin-top: 2px; }
+.lnd-ps-body { padding: 16px 18px; }
+.lnd-ps-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.lnd-ps-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-3); font-weight: 500; }
+.lnd-ps-val { font-size: 13px; font-weight: 500; color: var(--text); margin-top: 2px; }
+.lnd-ps-lazer { font-size: 12px; color: var(--text-2); background: var(--bg); border-radius: var(--radius-sm); padding: 8px 12px; margin-bottom: 10px; }
+.lnd-ps-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.lnd-ps-btn-g { background: var(--green); color: white; border: none; padding: 11px; border-radius: var(--radius-sm); font-size: 13px; cursor: pointer; font-weight: 500; font-family: 'DM Sans', sans-serif; }
+.lnd-ps-btn-g:hover { background: var(--green-dark); }
+.lnd-ps-btn-o { background: none; border: 1px solid var(--border); padding: 11px; border-radius: var(--radius-sm); font-size: 13px; cursor: pointer; color: var(--text); font-family: 'DM Sans', sans-serif; }
+.lnd-ps-btn-o:hover { background: var(--bg); }
+.lnd-ps-btn-site { display: block; width: 100%; margin-top: 8px; padding: 11px; background: var(--green-light); border: 1px solid var(--green); color: var(--green-dark); border-radius: var(--radius-sm); font-size: 13px; font-weight: 500; cursor: pointer; text-align: center; text-decoration: none; font-family: 'DM Sans', sans-serif; transition: all .15s; }
+.lnd-ps-btn-site:hover { background: var(--green); color: white; }
+/* ── RESPONSIVO ── */
+@media(max-width:600px) {
+  .form-row, .form-row-3 { grid-template-columns: 1fr; }
+  .pressel-grid { grid-template-columns: 1fr 1fr; }
+  .pipeline { grid-template-columns: 1fr 1fr; }
+  .action-grid { grid-template-columns: 1fr; }
+}
+
+
+.lista-sec-title { font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px; }
+.pill-blue { background:#E3F2FD!important;color:#1565C0!important; }
+
+</style>
+
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     LANDING — PRIMEIRA TELA
+════════════════════════════════════════ -->
+<div id="portal-landing" class="landing-page active">
+
+  <!-- TELA A: ESCOLHA DA CIDADE -->
+  <div id="lnd-s-city">
+    <div class="lnd-hero">
+      <div class="lnd-logo"><div class="lnd-logo-dot"></div>Radar MCMV</div>
+      <h1 class="lnd-h1">Encontre o imóvel<br>do seu <span>sonho</span></h1>
+      <p class="lnd-sub">Selecione sua cidade e veja todos os empreendimentos MCMV disponíveis no mapa.</p>
+      <div class="lnd-cities">
+        <div class="lnd-city" onclick="lndSelCity('Novo Hamburgo',6,this)">
+          <div class="lnd-city-icon">🏙️</div>
+          <div class="lnd-city-name">Novo Hamburgo</div>
+          <div class="lnd-city-count">6 empreendimentos</div>
+        </div>
+        <div class="lnd-city" onclick="lndSelCity('São Leopoldo',4,this)">
+          <div class="lnd-city-icon">🏙️</div>
+          <div class="lnd-city-name">São Leopoldo</div>
+          <div class="lnd-city-count">4 empreendimentos</div>
+        </div>
+        <div class="lnd-city" onclick="lndSelCity('Canoas',10,this)">
+          <div class="lnd-city-icon">🏙️</div>
+          <div class="lnd-city-name">Canoas</div>
+          <div class="lnd-city-count">10 empreendimentos</div>
+        </div>
+        <div class="lnd-city" onclick="lndSelCity('Gravataí',3,this)">
+          <div class="lnd-city-icon">🏙️</div>
+          <div class="lnd-city-name">Gravataí</div>
+          <div class="lnd-city-count">3 empreendimentos</div>
+        </div>
+        <div class="lnd-city" onclick="lndSelCity('Sapucaia do Sul',1,this)">
+          <div class="lnd-city-icon">🏙️</div>
+          <div class="lnd-city-name">Sapucaia do Sul</div>
+          <div class="lnd-city-count">1 empreendimento</div>
+        </div>
+        <div class="lnd-city" onclick="lndSelCity('Esteio',1,this)">
+          <div class="lnd-city-icon">🏙️</div>
+          <div class="lnd-city-name">Esteio</div>
+          <div class="lnd-city-count">1 empreendimento</div>
+        </div>
+      </div>
+      <button class="lnd-cta" id="lnd-btn-cidade" disabled onclick="lndGoMap()">
+        <i class="ti ti-map-pin"></i> Ver empreendimentos no mapa
+      </button>
+      <div class="lnd-trust"><i class="ti ti-shield-check"></i> Gratuito · Sem spam · Dados protegidos</div>
+    </div>
+  </div>
+
+  <!-- TELA B: MAPA + FORMULÁRIO + LISTA -->
+  <div id="lnd-s-map" style="display:none">
+
+    <!-- Topbar -->
+    <div class="lnd-map-topbar">
+      <button class="lnd-back" onclick="lndGoCity()">
+        <i class="ti ti-arrow-left"></i> Voltar
+      </button>
+      <span class="lnd-map-city" id="lnd-map-city-lbl">Novo Hamburgo</span>
+      <span class="lnd-map-pill" id="lnd-map-pill">0 empreend.</span>
+    </div>
+    <!-- Chips de cidade — troca sem sair do mapa, scroll horizontal no celular -->
+    <div style="display:flex;gap:6px;padding:8px 16px;overflow-x:auto;background:#fff;border-bottom:1px solid #eee;-webkit-overflow-scrolling:touch;scrollbar-width:none">
+      <button id="chip-NH"  onclick="lndTrocarCidade('Novo Hamburgo',this)"  style="flex-shrink:0;padding:5px 14px;border-radius:20px;border:1.5px solid #1A6B3C;background:#1A6B3C;color:#fff;font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap">NH · 6</button>
+      <button id="chip-SL"  onclick="lndTrocarCidade('São Leopoldo',this)"   style="flex-shrink:0;padding:5px 14px;border-radius:20px;border:1.5px solid #ddd;background:#fff;color:#555;font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap">S. Leopoldo · 4</button>
+      <button id="chip-CN"  onclick="lndTrocarCidade('Canoas',this)"          style="flex-shrink:0;padding:5px 14px;border-radius:20px;border:1.5px solid #ddd;background:#fff;color:#555;font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap">Canoas · 10</button>
+      <button id="chip-GV"  onclick="lndTrocarCidade('Gravataí',this)"        style="flex-shrink:0;padding:5px 14px;border-radius:20px;border:1.5px solid #ddd;background:#fff;color:#555;font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap">Gravataí · 3</button>
+      <button id="chip-SP"  onclick="lndTrocarCidade('Sapucaia do Sul',this)" style="flex-shrink:0;padding:5px 14px;border-radius:20px;border:1.5px solid #ddd;background:#fff;color:#555;font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap">Sapucaia · 1</button>
+      <button id="chip-ES"  onclick="lndTrocarCidade('Esteio',this)"           style="flex-shrink:0;padding:5px 14px;border-radius:20px;border:1.5px solid #ddd;background:#fff;color:#555;font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap">Esteio · 1</button>
+    </div>
+
+    <!-- FORMULÁRIO DE PERFIL — fixo acima do mapa -->
+    <div id="lnd-form-perfil" style="background:#fff;padding:14px 16px;border-bottom:2px solid var(--green)">
+
+      <!-- Linha 1: Renda + Nascimento -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+        <div>
+          <label style="font-size:11px;font-weight:700;color:#555;display:block;margin-bottom:3px">💰 Sua renda bruta</label>
+          <div style="position:relative">
+            <span style="position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:12px;color:#999;pointer-events:none">R$</span>
+            <input type="number" id="lnd-renda" placeholder="0,00"
+              style="width:100%;padding:8px 8px 8px 26px;border:1.5px solid #ddd;border-radius:8px;font-size:13px;font-family:'DM Sans',sans-serif;box-sizing:border-box"
+              min="0" step="100" oninput="lndUpdFaixa()">
+          </div>
+        </div>
+        <div>
+          <label style="font-size:11px;font-weight:700;color:#555;display:block;margin-bottom:3px">🎂 Nascimento</label>
+          <input type="date" id="lnd-nasc"
+            style="width:100%;padding:8px;border:1.5px solid #ddd;border-radius:8px;font-size:13px;font-family:'DM Sans',sans-serif;box-sizing:border-box">
+        </div>
+      </div>
+
+      <!-- Linha 2: Compõe renda com cônjuge? -->
+      <div style="margin-bottom:8px">
+        <label style="font-size:11px;font-weight:700;color:#555;display:block;margin-bottom:4px">👫 Vai compor renda com cônjuge/companheiro?</label>
+        <div style="display:flex;gap:8px">
+          <button id="lnd-conj-nao" onclick="lndSelConjuge(false)"
+            style="flex:1;padding:7px;border-radius:8px;border:1.5px solid #1A6B3C;background:#1A6B3C;color:#fff;font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif">
+            Não — só eu
+          </button>
+          <button id="lnd-conj-sim" onclick="lndSelConjuge(true)"
+            style="flex:1;padding:7px;border-radius:8px;border:1.5px solid #ddd;background:#fff;color:#555;font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif">
+            Sim — com cônjuge
+          </button>
+        </div>
+      </div>
+
+      <!-- Linha 3: Renda do cônjuge (oculta por padrão) -->
+      <div id="lnd-conj-form" style="display:none;margin-bottom:8px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div>
+            <label style="font-size:11px;font-weight:700;color:#555;display:block;margin-bottom:3px">💰 Renda do cônjuge</label>
+            <div style="position:relative">
+              <span style="position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:12px;color:#999;pointer-events:none">R$</span>
+              <input type="number" id="lnd-renda-conj" placeholder="0,00"
+                style="width:100%;padding:8px 8px 8px 26px;border:1.5px solid #ddd;border-radius:8px;font-size:13px;font-family:'DM Sans',sans-serif;box-sizing:border-box"
+                min="0" step="100" oninput="lndUpdFaixa()">
+            </div>
+          </div>
+          <div>
+            <label style="font-size:11px;font-weight:700;color:#555;display:block;margin-bottom:3px">🎂 Nascimento cônjuge</label>
+            <input type="date" id="lnd-nasc-conj"
+              style="width:100%;padding:8px;border:1.5px solid #ddd;border-radius:8px;font-size:13px;font-family:'DM Sans',sans-serif;box-sizing:border-box">
+          </div>
+        </div>
+      </div>
+
+      <!-- Hint de faixa + botão filtrar -->
+      <div style="display:flex;align-items:center;gap:8px">
+        <div id="lnd-faixa-hint" style="flex:1;font-size:11px;color:#1A6B3C;font-weight:600;min-height:16px"></div>
+        <button onclick="lndFiltrarPorRenda()"
+          style="background:#1A6B3C;color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap">
+          🔍 Ver no mapa
+        </button>
+      </div>
+    </div>
+
+    <!-- MAPA — div visível sempre, mapa inicializa aqui -->
+    <div id="gmap-canvas" style="width:100%;height:360px;background:#e8f4e8;display:block;position:relative"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:#888;font-family:DM Sans,sans-serif" id="gmap-loading-msg">🗺️ Carregando mapa...</div></div>
+
+    <!-- Legenda -->
+    <div style="display:flex;gap:16px;padding:6px 16px;background:#fff;border-top:1px solid #eee;border-bottom:1px solid #eee;font-size:11px;color:#555;flex-wrap:wrap">
+      <span><span style="display:inline-block;width:10px;height:10px;background:#1A6B3C;border-radius:50%;margin-right:4px;vertical-align:middle"></span>Sem entrada</span>
+      <span><span style="display:inline-block;width:10px;height:10px;background:#C62828;border-radius:50%;margin-right:4px;vertical-align:middle"></span>Com entrada</span>
+      <span><span style="display:inline-block;width:10px;height:10px;background:#9E9E9E;border-radius:50%;margin-right:4px;vertical-align:middle"></span>Fora da renda</span>
+      <span style="margin-left:auto;color:#aaa;font-size:10px">Toque no pin para detalhes</span>
+    </div>
+
+    <!-- Lista de empreendimentos -->
+    <div id="lnd-emp-list" style="padding:12px 16px 80px;background:#f8f8f8;min-height:200px"></div>
+
+  </div>
+
+</div>
+
+<!-- PRESSEL (bottom sheet) -->
+<div class="lnd-pressel" id="lnd-pressel" onclick="lndFechaPressel(event)">
+  <div class="lnd-ps-sheet">
+    <div class="lnd-ps-hero" id="lnd-ph">
+      <div class="lnd-ps-art" id="lnd-ph-art"></div>
+      <button class="lnd-ps-close" onclick="lndClosePressel()">Fechar <i class="ti ti-x" aria-hidden="true"></i></button>
+      <div>
+        <div class="lnd-ps-nome" id="lnd-ph-nome"></div>
+        <div class="lnd-ps-sub-txt" id="lnd-ph-sub"></div>
+      </div>
+    </div>
+    <div class="lnd-ps-body">
+      <!-- Cidade e pill de status -->
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+        <span id="lnd-ph-cidade" style="font-size:12px;color:var(--text-2)"></span>
+        <span id="lnd-ph-pill" style="font-size:11px;font-weight:700;padding:2px 10px;border-radius:20px"></span>
+      </div>
+      <!-- Player de áudio -->
+      <div id="lnd-ph-audio-wrap" style="display:none;margin-bottom:14px;background:#F8FBF8;border-radius:10px;padding:10px 12px;border:1px solid #d4e8d4"></div>
+      <!-- Grid de dados -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">
+        <div style="background:var(--bg);border-radius:8px;padding:10px 12px">
+          <div id="lnd-ph-valor" style="font-size:16px;font-weight:700;color:#1A6B3C"></div>
+          <div style="font-size:11px;color:var(--text-2);margin-top:2px">💰 Valor</div>
+        </div>
+        <div style="background:var(--bg);border-radius:8px;padding:10px 12px">
+          <div id="lnd-ph-renda" style="font-size:14px;font-weight:600;color:var(--text)"></div>
+          <div style="font-size:11px;color:var(--text-2);margin-top:2px">📊 Renda mínima</div>
+        </div>
+        <div style="background:var(--bg);border-radius:8px;padding:10px 12px">
+          <div id="lnd-ph-entrega" style="font-size:14px;font-weight:600;color:var(--text)"></div>
+          <div style="font-size:11px;color:var(--text-2);margin-top:2px">🗓 Entrega</div>
+        </div>
+        <div style="background:var(--bg);border-radius:8px;padding:10px 12px">
+          <div id="lnd-ph-unid" style="font-size:14px;font-weight:600;color:var(--text)"></div>
+          <div style="font-size:11px;color:var(--text-2);margin-top:2px">🏠 Unidades</div>
+        </div>
+      </div>
+      <!-- Botões PDF e Maps -->
+      <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+        <button id="lnd-ps-pdf-btn" style="display:none;align-items:center;gap:5px;padding:8px 14px;background:#E3F2FD;color:#1565C0;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif">📄 Ver PDF</button>
+        <button id="lnd-ps-maps-btn" style="display:none;align-items:center;gap:5px;padding:8px 14px;background:#E8F5EE;color:#1A6B3C;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif">📍 Ver no Maps</button>
+      </div>
+      <!-- Ações -->
+      <div class="lnd-ps-acts">
+        <button class="lnd-ps-btn-g" onclick="lndGoAnalise()"><i class="ti ti-calendar" aria-hidden="true"></i> Agendar visita</button>
+        <button class="lnd-ps-btn-o" onclick="lndGoCorretor()"><i class="ti ti-user" aria-hidden="true"></i> Falar com corretor</button>
+      </div>
+      <a id="lnd-ps-site-btn" href="#" target="_blank" class="lnd-ps-btn-site">
+        <i class="ti ti-home" aria-hidden="true"></i> Quero ver no site da construtora →
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="topbar">
+  <div class="logo"><div class="logo-dot"></div>Meu Primeiro Imóvel</div>
+  <div class="portal-switch">
+    <button class="psw active" id="psw-landing" onclick="switchPortal('landing',this)">Buscar</button>
+    <button class="psw" onclick="switchPortal('cliente',this)">Cliente+</button>
+    <button class="psw" onclick="switchPortal('corretor',this)">Corretor</button>
+    <button class="psw" onclick="switchPortal('construtora',this)">Construtora</button>
+    <button class="psw" onclick="switchPortal('imobiliaria',this)">Imobiliária</button>
+  </div>
+  <div class="topbar-right" style="display:flex;align-items:center;gap:10px">
+  <span style="font-size:12px;color:var(--text-3)">Versão 1.0 — NH/RS</span>
+  <a id="skill-dl" href="#" download="Meu Primeiro Imovel - Documentacao Skill v1.0.docx"
+     title="Baixar documentação da Skill"
+     style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;
+            color:var(--green-dark);background:var(--green-light);border:1px solid var(--green);
+            border-radius:6px;padding:4px 10px;text-decoration:none;white-space:nowrap;
+            font-family:'DM Sans',sans-serif;transition:all .15s"
+     onmouseover="this.style.background='var(--green)';this.style.color='#fff'"
+     onmouseout="this.style.background='var(--green-light)';this.style.color='var(--green-dark)'">
+    📄 Skill Doc
+  </a>
+</div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PORTAL CLIENTE
+════════════════════════════════════════ -->
+<div class="page" id="portal-cliente">
+<div class="container">
+
+  <!-- STEPS -->
+  <div class="steps" id="steps-bar">
+    <div class="step-item active" id="si1"><div class="step-circle">1</div><div class="step-lbl">Perfil</div></div>
+    <div class="step-item" id="si2"><div class="step-circle">2</div><div class="step-lbl">Família</div></div>
+    <div class="step-item" id="si3"><div class="step-circle">3</div><div class="step-lbl">Resultados</div></div>
+    <div class="step-item" id="si4"><div class="step-circle">4</div><div class="step-lbl">Análise</div></div>
+    <div class="step-item" id="si5"><div class="step-circle">5</div><div class="step-lbl">Corretor</div></div>
+  </div>
+
+  <!-- STEP 1: PERFIL -->
+  <div id="s1" class="step-page active">
+    <div class="card">
+      <div class="card-title">Dados do titular</div>
+      <div class="form-row">
+        <div class="field"><label>Nome completo</label><input type="text" id="nome" placeholder="Ex: Ana Oliveira"></div>
+        <div class="field"><label>Idade</label><input type="number" id="idade" placeholder="32" min="18" max="80"></div>
+      </div>
+      <div class="field">
+        <label>Renda bruta mensal</label>
+        <div class="prefix-wrap"><span class="pfx">R$</span><input type="number" id="renda" placeholder="0,00" min="0" step="100" oninput="updFaixa()"></div>
+        <div class="faixa-hint" id="faixa-hint">Digite a renda para ver a faixa MCMV</div>
+      </div>
+      <div class="field">
+        <label>FGTS disponível?</label>
+        <div class="toggle-row" style="border:none;padding:0">
+          <span style="font-size:14px;color:var(--text-2)">Possui FGTS para usar</span>
+          <label class="tog"><input type="checkbox" id="tem-fgts" onchange="toggleFgts()"><span class="tog-sl"></span></label>
+        </div>
+        <div id="fgts-wrap" style="display:none;margin-top:8px">
+          <div class="prefix-wrap"><span class="pfx">R$</span><input type="number" id="fgts-val" placeholder="Valor disponível no app FGTS" min="0" step="500"></div>
+          <div style="font-size:11px;color:var(--text-3);margin-top:4px">Informe o saldo disponível — não o total do FGTS</div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Primeiro imóvel?</label>
+          <select id="primeiro"><option value="sim">Sim — primeiro imóvel</option><option value="nao">Não — já possuo imóvel</option></select>
+        </div>
+        <div class="field">
+          <label>Cidade de interesse</label>
+          <select id="cidade"><option value="nh">Novo Hamburgo — RS</option><option disabled>São Leopoldo (em breve)</option><option disabled>Campo Bom (em breve)</option></select>
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="goStep(2)">Próximo — Dados da família →</button>
+  </div>
+
+  <!-- STEP 2: FAMÍLIA -->
+  <div id="s2" class="step-page" style="display:none">
+    <button class="back-btn" onclick="goStep(1)">← Voltar</button>
+    <div class="card">
+      <div class="card-title">Composição familiar</div>
+      <div class="toggle-row">
+        <span class="lbl">Casado(a) ou união estável?</span>
+        <label class="tog"><input type="checkbox" id="casado" onchange="toggleConj()"><span class="tog-sl"></span></label>
+      </div>
+      <div class="sub-block" id="conj-block">
+        <div class="sub-block-title">Cônjuge / companheiro(a)</div>
+        <div class="form-row">
+          <div class="field"><label>Nome do cônjuge</label><input type="text" id="cnome" placeholder="Nome completo"></div>
+          <div class="field"><label>Idade</label><input type="number" id="cid" placeholder="30" min="18" max="80"></div>
+        </div>
+        <div class="field">
+          <label>Renda do cônjuge</label>
+          <div class="prefix-wrap"><span class="pfx">R$</span><input type="number" id="crenda" placeholder="0,00" min="0" step="100" oninput="updFaixaTotal()"></div>
+          <div class="faixa-hint" id="faixa-total-hint"></div>
+        </div>
+        <div class="toggle-row">
+          <span class="lbl">Cônjuge possui imóvel próprio?</span>
+          <label class="tog"><input type="checkbox" id="conj-imovel"><span class="tog-sl"></span></label>
+        </div>
+      </div>
+      <div class="toggle-row">
+        <span class="lbl">Possui filhos?</span>
+        <label class="tog"><input type="checkbox" id="filhos" onchange="toggleFilhos()"><span class="tog-sl"></span></label>
+      </div>
+      <div id="filhos-block" style="display:none;margin-top:10px">
+        <div class="field"><label>Quantos filhos?</label><input type="number" id="qtd-filhos" placeholder="Ex: 2" min="1" max="10"></div>
+      </div>
+      <div class="toggle-row">
+        <span class="lbl">Renda informal (autônomo / MEI)?</span>
+        <label class="tog"><input type="checkbox" id="informal"><span class="tog-sl"></span></label>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="buscar()">Buscar empreendimentos →</button>
+  </div>
+
+  <!-- STEP 3: RESULTADOS -->
+  <div id="s3" class="step-page" style="display:none">
+    <button class="back-btn" onclick="goStep(2)">← Voltar</button>
+    <div class="resumo-card" id="resumo-card"></div>
+
+    <!-- PRESSEL -->
+    <div class="pressel" id="pressel">
+      <div class="pressel-inner">
+        <div class="pressel-hero" id="ph">
+          <div class="pressel-hero-art" id="ph-art"></div>
+          <button class="pressel-close-btn" onclick="closePressel()">Fechar ×</button>
+          <div>
+            <div class="pressel-title" id="ph-nome"></div>
+            <div class="pressel-sub" id="ph-sub"></div>
+          </div>
+        </div>
+        <div class="pressel-body">
+          <div class="pressel-grid" id="ph-info"></div>
+          <div class="pressel-lazer" id="ph-lazer"></div>
+          <div style="margin-bottom:12px;display:flex;gap:6px;flex-wrap:wrap" id="ph-pills"></div>
+          <div class="pressel-actions">
+            <button class="btn btn-primary" style="margin:0" onclick="goStep(5)">Falar com corretor →</button>
+            <button class="btn btn-outline-green" onclick="goStep(4)">Análise de crédito →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAPA Google Maps API -->
+    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text-3);margin-bottom:8px">
+      Todos os empreendimentos disponíveis na sua região
+    </div>
+    <div id="mapa" style="width:100%;height:360px;border-radius:12px;overflow:hidden;margin-bottom:16px;border:1px solid var(--border)">
+      <div id="gmap-canvas-s3" style="width:100%;height:100%"></div>
+    </div>
+    <div id="mapa" style="width:100%;height:380px;border-radius:12px;overflow:hidden;margin-bottom:16px;border:1px solid var(--border)">
+      <iframe
+        src="https://www.google.com/maps/d/embed?mid=1yXtsw0pDyUNeyvfq1OoqWi3oQ1EYPko&ehbc=2E312F&noprof=1"
+        width="100%" height="100%"
+        style="border:0" allowfullscreen loading="lazy">
+      </iframe>
+    </div>
+
+    <div class="action-grid">
+      <button class="btn btn-primary" style="margin:0" onclick="goStep(4)">Fazer análise de crédito →</button>
+      <button class="btn btn-outline-green" onclick="goStep(5)">Chamar um corretor →</button>
+    </div>
+    <div class="action-grid" style="margin-top:8px">
+      <button class="btn btn-secondary" style="margin:0;width:100%;grid-column:1/-1" onclick="goStep(5);setTimeout(()=>s5Tab('imob'),100)">🏢 Chamar uma imobiliária →</button>
+    </div>
+  </div>
+
+  <!-- STEP 4: ANÁLISE DE CRÉDITO -->
+  <div id="s4" class="step-page" style="display:none">
+    <button class="back-btn" onclick="goStep(3)">← Voltar</button>
+
+    <div class="card">
+      <div class="card-title">Simulação — Caixa Econômica Federal</div>
+      <div class="metric-grid" id="sim-metrics"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Vincular a construtora, corretor e/ou imobiliária</div>
+      <p style="font-size:13px;color:var(--text-2);margin-bottom:14px">Todos os campos são <strong>opcionais</strong> — você pode rodar a análise sem vínculo e apresentar para quem quiser depois.</p>
+
+      <!-- CONSTRUTORA -->
+      <div class="toggle-row" style="padding-top:0">
+        <span class="lbl">Vincular a uma construtora</span>
+        <label class="tog"><input type="checkbox" id="vincular-const" onchange="toggleVincular()"><span class="tog-sl"></span></label>
+      </div>
+      <div id="vincular-block" style="display:none;margin-top:8px;margin-bottom:12px">
+        <div class="field" style="margin-bottom:8px">
+          <label>Construtora <span style="color:var(--red)">*</span></label>
+          <select id="sel-construtora" onchange="filtrarEmpreendimentos()">
+            <option value="">— Escolha a construtora —</option>
+            <option value="Baliza">Baliza Construtora</option>
+            <option value="Concisa">Construtora Concisa</option>
+            <option value="Valeincorp">Valeincorp</option>
+            <option value="MGF">MGF Incorporadora</option>
+          </select>
+        </div>
+        <div class="field" id="sel-emp-wrap" style="display:none;margin-bottom:0">
+          <label>Empreendimento <span style="font-size:11px;color:var(--text-3);font-weight:400">(opcional)</span></label>
+          <select id="sel-empreendimento">
+            <option value="">— Sem preferência —</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- CORRETOR -->
+      <div class="toggle-row">
+        <span class="lbl">Vincular a um corretor</span>
+        <label class="tog"><input type="checkbox" id="vincular-cor" onchange="toggleVincularCor()"><span class="tog-sl"></span></label>
+      </div>
+      <div id="vincular-cor-block" style="display:none;margin-top:8px;margin-bottom:12px">
+        <div class="field" style="margin-bottom:0">
+          <label>Corretor <span style="font-size:11px;color:var(--text-3);font-weight:400">(opcional)</span></label>
+          <select id="sel-corretor-analise">
+            <option value="">— Sem preferência de corretor —</option>
+            <option value="Rafael Souza">Rafael Souza · CRECI 12345-F · ★ 4.9</option>
+            <option value="Ana Müller">Ana Müller · CRECI 23456-F · ★ 4.7</option>
+            <option value="Carlos Lima">Carlos Lima · CRECI 34567-F · ★ 4.5</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- IMOBILIÁRIA -->
+      <div class="toggle-row">
+        <span class="lbl">Vincular a uma imobiliária</span>
+        <label class="tog"><input type="checkbox" id="vincular-imob" onchange="toggleVincularImob()"><span class="tog-sl"></span></label>
+      </div>
+      <div id="vincular-imob-block" style="display:none;margin-top:8px;margin-bottom:4px">
+        <div class="field" style="margin-bottom:0">
+          <label>Imobiliária <span style="font-size:11px;color:var(--text-3);font-weight:400">(opcional)</span></label>
+          <select id="sel-imob-analise">
+            <option value="">— Sem preferência de imobiliária —</option>
+            <option value="Imobiliária Novo Lar">Imobiliária Novo Lar · CRECI-PJ 4521 · ★ 4.8</option>
+            <option value="Casa Verde Imóveis">Casa Verde Imóveis · CRECI-PJ 3812 · ★ 4.6</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- RESUMO DOS VÍNCULOS -->
+      <div id="vinculo-resumo" style="display:none;background:var(--green-light);border:1px solid #A8D5BA;border-radius:var(--radius-sm);padding:10px 14px;margin-top:12px;font-size:13px;color:var(--green-dark);line-height:1.6"></div>
+
+      <!-- SEM VÍNCULO -->
+      <div id="sem-vinculo-msg" style="background:var(--bg);border-radius:var(--radius-sm);padding:10px 14px;margin-top:12px;font-size:13px;color:var(--text-2);border:1px solid var(--border)">
+        📋 Análise <strong>sem vínculo</strong> — você receberá um parecer em até 48h e pode apresentar para qualquer construtora, corretor ou imobiliária.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Documentação necessária</div>
+      <div class="prog-wrap"><div class="prog-bar" id="prog-bar" style="width:0%"></div></div>
+      <div style="font-size:12px;color:var(--text-3);margin-bottom:12px" id="doc-pct">0 documentos enviados</div>
+      <div id="doc-list"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Contato para análise</div>
+      <div class="field">
+        <label>Nome completo <span style="color:var(--red)">*</span></label>
+        <input type="text" id="contato-nome" placeholder="Ex: Ana Oliveira">
+      </div>
+      <div class="form-row">
+        <div class="field"><label>Telefone / WhatsApp <span style="color:var(--red)">*</span></label><input type="tel" id="tel" placeholder="(51) 99999-9999"></div>
+        <div class="field"><label>E-mail <span style="color:var(--red)">*</span></label><input type="email" id="email" placeholder="seu@email.com"></div>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" onclick="enviarAnalise()">Enviar documentação para análise →</button>
+  </div>
+
+  <!-- STEP 5: CORRETOR / IMOBILIÁRIA -->
+  <div id="s5" class="step-page" style="display:none">
+    <button class="back-btn" onclick="goStep(3)">← Voltar</button>
+
+    <!-- TOGGLE CORRETOR vs IMOBILIÁRIA -->
+    <div style="display:flex;border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;margin-bottom:14px">
+      <button id="tab-cor" onclick="s5Tab('cor')" style="flex:1;padding:10px;font-size:13px;font-weight:500;background:var(--green);color:white;border:none;cursor:pointer;font-family:'DM Sans',sans-serif">
+        Corretor autônomo
+      </button>
+      <button id="tab-imob" onclick="s5Tab('imob')" style="flex:1;padding:10px;font-size:13px;font-weight:500;background:var(--bg);color:var(--text-2);border:none;cursor:pointer;font-family:'DM Sans',sans-serif">
+        Imobiliária
+      </button>
+    </div>
+
+    <!-- LISTA CORRETORES -->
+    <div id="s5-cor">
+      <div class="card">
+        <div class="card-title">Escolha seu corretor</div>
+        <p style="font-size:13px;color:var(--text-2);margin-bottom:14px">Avaliados por clientes reais — velocidade, satisfação, conhecimento MCMV e taxa de conversão.</p>
+        <div id="cor-lista"></div>
+      </div>
+      <button class="btn btn-primary" id="btn-contatar" style="display:none">Entrar em contato com corretor selecionado →</button>
+    </div>
+
+    <!-- LISTA IMOBILIÁRIAS -->
+    <div id="s5-imob" style="display:none">
+      <div class="card">
+        <div class="card-title">Escolha sua imobiliária</div>
+        <p style="font-size:13px;color:var(--text-2);margin-bottom:14px">Imobiliárias parceiras da plataforma, avaliadas pelo atendimento da equipe e resultados obtidos.</p>
+
+        <!-- Imobiliária 1 -->
+        <div class="corretor-card" id="imob-card-1" onclick="selImob(1)">
+          <div class="cor-header">
+            <div class="avatar" style="width:40px;height:40px;font-size:13px;background:#EEF0FE;color:#2C3E9A;flex-shrink:0">NL</div>
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+                <div>
+                  <div style="font-size:14px;font-weight:500;color:var(--text)">Imobiliária Novo Lar</div>
+                  <div style="font-size:12px;color:var(--text-3)">CRECI-PJ 4521 · 5 corretores · NH</div>
+                </div>
+                <span class="pill pg" style="flex-shrink:0">4.8 ★</span>
+              </div>
+              <div class="stars" style="margin:4px 0">
+                <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+              </div>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px">
+                <span class="pill pgy">Atendimento rápido</span>
+                <span class="pill pb">61 leads este mês</span>
+                <span class="pill pg">11 aprovações</span>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 12px">
+                <div><div class="metric-bar-label">Tempo de resposta</div><div class="bar-wrap"><div class="bar-fill" style="width:95%"></div></div></div>
+                <div><div class="metric-bar-label">Satisfação clientes</div><div class="bar-wrap"><div class="bar-fill" style="width:92%"></div></div></div>
+                <div><div class="metric-bar-label">Conhecimento MCMV</div><div class="bar-wrap"><div class="bar-fill" style="width:98%"></div></div></div>
+                <div><div class="metric-bar-label">Negociação</div><div class="bar-wrap"><div class="bar-fill" style="width:90%"></div></div></div>
+                <div><div class="metric-bar-label">Taxa de conversão</div><div class="bar-wrap"><div class="bar-fill" style="width:88%"></div></div></div>
+                <div><div class="metric-bar-label">Cancelamentos</div><div class="bar-wrap"><div class="bar-fill" style="width:10%;background:var(--green)"></div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Imobiliária 2 -->
+        <div class="corretor-card" id="imob-card-2" onclick="selImob(2)">
+          <div class="cor-header">
+            <div class="avatar" style="width:40px;height:40px;font-size:13px;background:var(--amber-light);color:var(--amber);flex-shrink:0">CV</div>
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+                <div>
+                  <div style="font-size:14px;font-weight:500;color:var(--text)">Casa Verde Imóveis</div>
+                  <div style="font-size:12px;color:var(--text-3)">CRECI-PJ 3812 · 3 corretores · NH</div>
+                </div>
+                <span class="pill pg" style="flex-shrink:0">4.6 ★</span>
+              </div>
+              <div class="stars" style="margin:4px 0">
+                <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star star-e"></div>
+              </div>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px">
+                <span class="pill pgy">Resp. em até 2h</span>
+                <span class="pill pb">38 leads este mês</span>
+                <span class="pill pg">7 aprovações</span>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 12px">
+                <div><div class="metric-bar-label">Tempo de resposta</div><div class="bar-wrap"><div class="bar-fill" style="width:82%"></div></div></div>
+                <div><div class="metric-bar-label">Satisfação clientes</div><div class="bar-wrap"><div class="bar-fill" style="width:90%"></div></div></div>
+                <div><div class="metric-bar-label">Conhecimento MCMV</div><div class="bar-wrap"><div class="bar-fill" style="width:92%"></div></div></div>
+                <div><div class="metric-bar-label">Negociação</div><div class="bar-wrap"><div class="bar-fill" style="width:85%"></div></div></div>
+                <div><div class="metric-bar-label">Taxa de conversão</div><div class="bar-wrap"><div class="bar-fill" style="width:80%"></div></div></div>
+                <div><div class="metric-bar-label">Cancelamentos</div><div class="bar-wrap"><div class="bar-fill" style="width:14%;background:var(--green)"></div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <button class="btn btn-primary" id="btn-contatar-imob" style="display:none">Entrar em contato com a imobiliária selecionada →</button>
+    </div>
+
+  </div>
+
+</div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PORTAL CORRETOR
+════════════════════════════════════════ -->
+<div class="page" id="portal-corretor">
+
+<div class="container" style="padding-bottom:0">
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <div class="avatar av-b" style="width:48px;height:48px;font-size:17px;flex-shrink:0">RS</div>
+      <div style="flex:1;min-width:160px">
+        <div style="font-family:'Sora',sans-serif;font-size:16px;font-weight:600;color:var(--text)">Rafael Souza</div>
+        <div style="font-size:12px;color:var(--text-3)">CRECI 12345-F · Novo Hamburgo — RS</div>
+        <div style="display:flex;gap:5px;margin-top:5px;flex-wrap:wrap">
+          <span class="pill pg">Ativo</span>
+          <span class="pill pb">Plano Profissional</span>
+          <div class="stars" style="align-self:center">
+            <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+          </div>
+          <span style="font-size:12px;color:var(--text-2);align-self:center">4.9 (47 avaliações)</span>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:11px;color:var(--text-3)">Saldo devedor</div>
+        <div style="font-family:'Sora',sans-serif;font-size:22px;font-weight:600;color:var(--red)">R$ 725</div>
+        <div style="font-size:11px;color:var(--text-3);margin-bottom:6px">vence 05/05/2026</div>
+        <div style="display:flex;gap:6px;justify-content:flex-end">
+          <button class="btn btn-secondary" style="padding:6px 12px;font-size:12px">Pagar Pix</button>
+          <button class="btn btn-secondary" style="padding:6px 12px;font-size:12px">Boleto</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="crm-nav" id="crm-nav">
+  <div class="crm-tab active" onclick="crmTab('dashboard',this)">Dashboard</div>
+  <div class="crm-tab" onclick="crmTab('leads',this)">Leads</div>
+  <div class="crm-tab" onclick="crmTab('performance',this)">Performance</div>
+  <div class="crm-tab" onclick="crmTab('financeiro',this)">Financeiro</div>
+</div>
+
+<div class="container" style="padding-top:0">
+
+  <!-- CRM DASHBOARD -->
+  <div class="crm-page active" id="crm-dashboard">
+    <div class="metric-grid" style="margin-bottom:14px">
+      <div class="metric"><div class="metric-num" style="color:var(--blue)">23</div><div class="metric-lbl">Leads recebidos — maio</div></div>
+      <div class="metric"><div class="metric-num" style="color:var(--amber)">8</div><div class="metric-lbl">Visitas realizadas</div></div>
+      <div class="metric"><div class="metric-num" style="color:var(--green)">3</div><div class="metric-lbl">Aprovações Caixa</div></div>
+      <div class="metric"><div class="metric-num">47</div><div class="metric-lbl">Total vendas histór.</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Pipeline de clientes</div>
+      <div class="pipeline">
+        <div class="pipe-col"><div class="pipe-lbl">Novo lead</div><div class="pipe-num">9</div></div>
+        <div class="pipe-col"><div class="pipe-lbl">Em atendimento</div><div class="pipe-num">7</div></div>
+        <div class="pipe-col"><div class="pipe-lbl">Visita agendada</div><div class="pipe-num">4</div></div>
+        <div class="pipe-col"><div class="pipe-lbl">Em análise Caixa</div><div class="pipe-num">3</div></div>
+      </div>
+      <div style="font-size:11px;color:var(--text-3);margin-bottom:6px">Funil de conversão — maio/2026</div>
+      <div class="funnel-bar" style="background:var(--blue-light);color:var(--blue);width:100%">23 leads recebidos</div>
+      <div class="funnel-bar" style="background:var(--amber-light);color:var(--amber);width:75%">8 visitas · 35%</div>
+      <div class="funnel-bar" style="background:var(--green-light);color:var(--green-dark);width:38%">3 aprovações · 13%</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Últimos leads</div>
+      <div class="lead-row">
+        <div class="avatar av-g" style="width:34px;height:34px;font-size:12px">MS</div>
+        <div style="flex:1;min-width:0">
+          <div class="lead-nome">Marina Santos · 28 anos</div>
+          <div class="lead-sub">Renda R$ 6.500 · Faixa 3 · Canudos · FGTS R$ 8.200</div>
+          <div class="lead-badges"><span class="pill pg">Novo lead</span><span class="pill pb">Sem entrada</span></div>
+        </div>
+        <div style="text-align:right;flex-shrink:0"><div style="font-size:13px;font-weight:500;color:var(--green)">+R$ 15</div><div style="font-size:11px;color:var(--text-3)">01/05</div></div>
+      </div>
+      <div class="lead-row">
+        <div class="avatar av-b" style="width:34px;height:34px;font-size:12px">PO</div>
+        <div style="flex:1;min-width:0">
+          <div class="lead-nome">Pedro Oliveira · 34 anos</div>
+          <div class="lead-sub">Renda conjunta R$ 7.100 · Casado · Pátria Nova</div>
+          <div class="lead-badges"><span class="pill pa">Visita agendada</span><span class="pill pb">Faixa 3</span></div>
+        </div>
+        <div style="text-align:right;flex-shrink:0"><div style="font-size:13px;font-weight:500;color:var(--amber)">+R$ 65</div><div style="font-size:11px;color:var(--text-3)">29/04</div></div>
+      </div>
+      <div class="lead-row" style="border-bottom:none">
+        <div class="avatar" style="width:34px;height:34px;font-size:12px;background:#EEEDFE;color:#3C3489">CF</div>
+        <div style="flex:1;min-width:0">
+          <div class="lead-nome">Carla Ferreira · 36 anos</div>
+          <div class="lead-sub">Renda R$ 7.800 · Faixa 3 · Rondônia · Em análise</div>
+          <div class="lead-badges"><span class="pill" style="background:#EEEDFE;color:#3C3489">Em análise Caixa</span></div>
+        </div>
+        <div style="text-align:right;flex-shrink:0"><div style="font-size:13px;font-weight:500;color:#534AB7">+R$ 315</div><div style="font-size:11px;color:var(--text-3)">27/04</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CRM LEADS -->
+  <div class="crm-page" id="crm-leads">
+    <div class="tab-sub">
+      <button class="tab-sub-btn active" onclick="subTab('ativos',this)">Ativos (20)</button>
+      <button class="tab-sub-btn" onclick="subTab('aprovados',this)">Aprovados (3)</button>
+      <button class="tab-sub-btn" onclick="subTab('perdidos',this)">Perdidos (4)</button>
+    </div>
+    <div class="tab-sub-content active" id="sub-ativos">
+      <div class="card">
+        <div class="lead-row">
+          <div class="avatar av-g" style="width:34px;height:34px;font-size:12px">MS</div>
+          <div style="flex:1;min-width:0"><div class="lead-nome">Marina Santos · 28 anos</div><div class="lead-sub">Renda R$ 6.500 · Solteira · 1 filho · FGTS R$ 8.200</div><div class="lead-badges"><span class="pill pg">Novo</span><span class="pill pb">Faixa 3</span><span class="pill pg">FGTS</span></div></div>
+          <div style="text-align:right;flex-shrink:0"><div class="fin-red">R$ 15</div><div style="font-size:11px;color:var(--text-3)">cobrado</div></div>
+        </div>
+        <div class="lead-row">
+          <div class="avatar av-b" style="width:34px;height:34px;font-size:12px">PO</div>
+          <div style="flex:1;min-width:0"><div class="lead-nome">Pedro Oliveira · 34 anos</div><div class="lead-sub">Renda R$ 4.200 · Casado · Conj. R$ 2.900 · Pátria Nova</div><div class="lead-badges"><span class="pill pa">Visita agendada</span><span class="pill pb">Faixa 3</span></div></div>
+          <div style="text-align:right;flex-shrink:0"><div class="fin-red">R$ 65</div><div style="font-size:11px;color:var(--text-3)">lead+visita</div></div>
+        </div>
+        <div class="lead-row">
+          <div class="avatar av-a" style="width:34px;height:34px;font-size:12px">LM</div>
+          <div style="flex:1;min-width:0"><div class="lead-nome">Lucas Martins · 41 anos</div><div class="lead-sub">Renda R$ 3.800 · Solteiro · Pátria Nova</div><div class="lead-badges"><span class="pill pa">Em atendimento</span><span class="pill pg">Faixa 2</span></div></div>
+          <div style="text-align:right;flex-shrink:0"><div class="fin-red">R$ 15</div><div style="font-size:11px;color:var(--text-3)">cobrado</div></div>
+        </div>
+        <div class="lead-row" style="border-bottom:none">
+          <div class="avatar" style="width:34px;height:34px;font-size:12px;background:#EEEDFE;color:#3C3489">JR</div>
+          <div style="flex:1;min-width:0"><div class="lead-nome">Juliana Ramos · 29 anos</div><div class="lead-sub">Renda R$ 8.100 · Casada · 2 filhos · Informal</div><div class="lead-badges"><span class="pill pa">Visita feita</span><span class="pill pr">Informal</span></div></div>
+          <div style="text-align:right;flex-shrink:0"><div class="fin-red">R$ 65</div><div style="font-size:11px;color:var(--text-3)">lead+visita</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-sub-content" id="sub-aprovados">
+      <div class="card">
+        <div class="lead-row">
+          <div class="avatar" style="width:34px;height:34px;font-size:12px;background:#EEEDFE;color:#3C3489">CF</div>
+          <div style="flex:1;min-width:0"><div class="lead-nome">Carla Ferreira · 36 anos</div><div class="lead-sub">Aprovada · Res. Polaris · R$ 315.000</div><div class="lead-badges"><span class="pill pg">Aprovada Caixa</span><span class="pill pb">Faixa 3</span></div></div>
+          <div style="text-align:right;flex-shrink:0"><div style="font-size:13px;font-weight:500;color:var(--green)">R$ 315</div><div style="font-size:11px;color:var(--text-3)">total cobrado</div></div>
+        </div>
+        <div class="lead-row">
+          <div class="avatar av-g" style="width:34px;height:34px;font-size:12px">TS</div>
+          <div style="flex:1;min-width:0"><div class="lead-nome">Tiago Silva · 32 anos</div><div class="lead-sub">Aprovado · Res. Dublin · R$ 220.000</div><div class="lead-badges"><span class="pill pg">Aprovado Caixa</span><span class="pill pb">Faixa 2</span></div></div>
+          <div style="text-align:right;flex-shrink:0"><div style="font-size:13px;font-weight:500;color:var(--green)">R$ 315</div></div>
+        </div>
+        <div class="lead-row" style="border-bottom:none">
+          <div class="avatar av-b" style="width:34px;height:34px;font-size:12px">RA</div>
+          <div style="flex:1;min-width:0"><div class="lead-nome">Renata Alves · 44 anos</div><div class="lead-sub">Aprovada · Città Turim · R$ 380.000</div><div class="lead-badges"><span class="pill pg">Aprovada Caixa</span><span class="pill pa">Entrada via FGTS</span></div></div>
+          <div style="text-align:right;flex-shrink:0"><div style="font-size:13px;font-weight:500;color:var(--green)">R$ 315</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-sub-content" id="sub-perdidos">
+      <div class="card">
+        <div class="lead-row">
+          <div class="avatar av-a" style="width:34px;height:34px;font-size:12px">BN</div>
+          <div style="flex:1;min-width:0"><div class="lead-nome">Bruno Nunes · 27 anos</div><div class="lead-sub">Reprovado Caixa — score baixo</div><div class="lead-badges"><span class="pill pr">Reprovado</span></div></div>
+          <div style="text-align:right;flex-shrink:0"><div class="fin-red">R$ 65</div></div>
+        </div>
+        <div class="lead-row" style="border-bottom:none">
+          <div class="avatar av-g" style="width:34px;height:34px;font-size:12px">AM</div>
+          <div style="flex:1;min-width:0"><div class="lead-nome">Aline Mendes · 31 anos</div><div class="lead-sub">Desistiu após visita</div><div class="lead-badges"><span class="pill pgy">Desistência</span></div></div>
+          <div style="text-align:right;flex-shrink:0"><div class="fin-red">R$ 65</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CRM PERFORMANCE -->
+  <div class="crm-page" id="crm-performance">
+    <div class="card">
+      <div class="card-title">Avaliação dos clientes</div>
+      <div style="display:flex;align-items:flex-start;gap:20px;flex-wrap:wrap">
+        <div style="text-align:center;flex-shrink:0">
+          <div style="font-family:'Sora',sans-serif;font-size:40px;font-weight:700;color:var(--text)">4.9</div>
+          <div class="stars" style="justify-content:center;gap:3px"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+          <div style="font-size:11px;color:var(--text-3);margin-top:4px">47 avaliações</div>
+        </div>
+        <div style="flex:1;min-width:180px">
+          <div class="perf-bar-item"><div class="perf-bar-header"><span class="perf-bar-label">Tempo de resposta</span><span class="perf-bar-val">4.9</span></div><div class="perf-bar-track"><div class="perf-bar-fill" style="width:98%"></div></div><div style="font-size:11px;color:var(--text-3)">média de 12 min</div></div>
+          <div class="perf-bar-item"><div class="perf-bar-header"><span class="perf-bar-label">Satisfação dos clientes</span><span class="perf-bar-val">4.8</span></div><div class="perf-bar-track"><div class="perf-bar-fill" style="width:96%"></div></div></div>
+          <div class="perf-bar-item"><div class="perf-bar-header"><span class="perf-bar-label">Conhecimento MCMV</span><span class="perf-bar-val">5.0</span></div><div class="perf-bar-track"><div class="perf-bar-fill" style="width:100%"></div></div></div>
+          <div class="perf-bar-item"><div class="perf-bar-header"><span class="perf-bar-label">Habilidade de negociação</span><span class="perf-bar-val">4.6</span></div><div class="perf-bar-track"><div class="perf-bar-fill" style="width:92%"></div></div></div>
+          <div class="perf-bar-item"><div class="perf-bar-header"><span class="perf-bar-label">Taxa de conversão</span><span class="perf-bar-val">4.6</span></div><div class="perf-bar-track"><div class="perf-bar-fill" style="width:78%"></div></div><div style="font-size:11px;color:var(--text-3)">47 de 83 leads fechados (57%)</div></div>
+          <div class="perf-bar-item"><div class="perf-bar-header"><span class="perf-bar-label">Taxa de cancelamento</span><span class="perf-bar-val">Baixa</span></div><div class="perf-bar-track"><div class="perf-bar-fill" style="width:14%;background:var(--green)"></div></div><div style="font-size:11px;color:var(--green)">4 cancelamentos em 47 vendas</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Funil histórico acumulado</div>
+      <div class="metric-grid" style="margin-bottom:12px">
+        <div class="metric"><div class="metric-num">83</div><div class="metric-lbl">Total de leads</div></div>
+        <div class="metric"><div class="metric-num">56</div><div class="metric-lbl">Visitas</div></div>
+        <div class="metric"><div class="metric-num">47</div><div class="metric-lbl">Aprovações</div></div>
+        <div class="metric"><div class="metric-num" style="color:var(--green)">57%</div><div class="metric-lbl">Conversão</div></div>
+      </div>
+      <div class="funnel-bar" style="background:var(--blue-light);color:var(--blue);width:100%">83 leads recebidos</div>
+      <div class="funnel-bar" style="background:var(--amber-light);color:var(--amber);width:67%">56 visitas · 67%</div>
+      <div class="funnel-bar" style="background:var(--green-light);color:var(--green-dark);width:57%">47 aprovações · 57%</div>
+    </div>
+  </div>
+
+  <!-- CRM FINANCEIRO -->
+  <div class="crm-page" id="crm-financeiro">
+    <div class="card">
+      <div class="card-title">Tabela de cobrança</div>
+      <div style="background:var(--bg);border-radius:var(--radius-sm);padding:12px 14px">
+        <div class="fin-row"><div><div style="font-size:13px;font-weight:500">Lead recebido</div><div style="font-size:11px;color:var(--text-3)">ao receber o contato do cliente</div></div><span class="pill pb">R$ 15 / lead</span></div>
+        <div class="fin-row"><div><div style="font-size:13px;font-weight:500">Visita realizada</div><div style="font-size:11px;color:var(--text-3)">após visita registrada no sistema</div></div><span class="pill pa">R$ 50 / visita</span></div>
+        <div class="fin-row" style="border-bottom:none"><div><div style="font-size:13px;font-weight:500">Cliente aprovado</div><div style="font-size:11px;color:var(--text-3)">após aprovação Caixa confirmada</div></div><span class="pill pg">R$ 250 / aprovação</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Fatura — maio/2026</div>
+      <div class="fin-row"><span class="fin-label">23 leads × R$ 15</span><span class="fin-red">R$ 345</span></div>
+      <div class="fin-row"><span class="fin-label">8 visitas × R$ 50</span><span class="fin-red">R$ 400</span></div>
+      <div class="fin-row"><span class="fin-label">3 aprovações × R$ 250</span><span class="fin-red">R$ 750</span></div>
+      <div class="fin-row" style="border-top:2px solid var(--border);margin-top:4px;padding-top:12px"><span style="font-size:14px;font-weight:500">Total bruto</span><span style="font-size:15px;font-weight:600;color:var(--red)">R$ 1.495</span></div>
+      <div class="fin-row"><span class="fin-label">Já pago</span><span class="fin-green">- R$ 770</span></div>
+      <div class="fin-row" style="border-bottom:none"><span style="font-size:14px;font-weight:500">Saldo devedor</span><span style="font-size:17px;font-weight:600;color:var(--red)">R$ 725</span></div>
+      <div style="font-size:11px;color:var(--text-3);margin-top:8px">Vencimento: 05/05/2026</div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn btn-primary" style="margin:0">Pagar via Pix →</button>
+        <button class="btn btn-secondary">Gerar Boleto</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Histórico</div>
+      <div class="fin-row"><span class="fin-label">Abril/2026</span><span class="fin-green">Pago · R$ 890</span></div>
+      <div class="fin-row"><span class="fin-label">Março/2026</span><span class="fin-green">Pago · R$ 1.120</span></div>
+      <div class="fin-row" style="border-bottom:none"><span class="fin-label">Fevereiro/2026</span><span class="fin-green">Pago · R$ 640</span></div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PORTAL CONSTRUTORA
+════════════════════════════════════════ -->
+<div class="page" id="portal-construtora">
+<div class="container">
+
+  <div class="card">
+    <div class="const-header">
+      <div class="const-logo">CO</div>
+      <div style="flex:1">
+        <div style="font-family:'Sora',sans-serif;font-size:16px;font-weight:600;color:var(--text)">Construtora Concisa</div>
+        <div style="font-size:12px;color:var(--text-3)">CNPJ 12.345.678/0001-90 · Novo Hamburgo — RS</div>
+        <div style="display:flex;gap:5px;margin-top:5px"><span class="pill pg">Ativa</span><span class="pill pa">3 empreendimentos</span></div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:11px;color:var(--text-3)">Saldo devedor</div>
+        <div style="font-family:'Sora',sans-serif;font-size:22px;font-weight:600;color:var(--red)">R$ 2.100</div>
+        <div style="display:flex;gap:6px;margin-top:4px;justify-content:flex-end">
+          <button class="btn btn-secondary" style="padding:6px 12px;font-size:12px">Pagar Pix</button>
+          <button class="btn btn-secondary" style="padding:6px 12px;font-size:12px">Boleto</button>
+        </div>
+      </div>
+    </div>
+    <div class="metric-grid" style="margin-bottom:0">
+      <div class="metric"><div class="metric-num" style="color:var(--blue)">47</div><div class="metric-lbl">Leads gerados</div></div>
+      <div class="metric"><div class="metric-num" style="color:var(--amber)">18</div><div class="metric-lbl">Visitas realizadas</div></div>
+      <div class="metric"><div class="metric-num" style="color:var(--green)">9</div><div class="metric-lbl">Clientes aprovados</div></div>
+      <div class="metric"><div class="metric-num">304</div><div class="metric-lbl">Unidades disponíveis</div></div>
+    </div>
+    <!-- ANÁLISES DIRETO PELO CANAL -->
+    <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+      <div style="font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--text-3);margin-bottom:10px">Análises direto pelo canal — Meu Primeiro Imóvel</div>
+      <div class="metric-grid" style="margin-bottom:0">
+        <div class="metric" style="border-left:3px solid var(--blue)">
+          <div class="metric-num" style="color:var(--blue)">12</div>
+          <div class="metric-lbl">Análises enviadas</div>
+          <div style="font-size:11px;color:var(--text-3);margin-top:3px">sem vínculo: 5 · vinculadas: 7</div>
+        </div>
+        <div class="metric" style="border-left:3px solid var(--green)">
+          <div class="metric-num" style="color:var(--green)">7</div>
+          <div class="metric-lbl">Vinculadas à Concisa</div>
+          <div style="font-size:11px;color:var(--text-3);margin-top:3px">4 aprovadas · 3 em análise</div>
+        </div>
+        <div class="metric" style="border-left:3px solid var(--amber)">
+          <div class="metric-num" style="color:var(--amber)">5</div>
+          <div class="metric-lbl">Análises livres</div>
+          <div style="font-size:11px;color:var(--text-3);margin-top:3px">clientes sem construtora definida</div>
+        </div>
+        <div class="metric" style="border-left:3px solid #534AB7">
+          <div class="metric-num" style="color:#534AB7">58%</div>
+          <div class="metric-lbl">Taxa conversão canal</div>
+          <div style="font-size:11px;color:var(--text-3);margin-top:3px">vs. 13% média do mercado</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Empreendimentos ativos</div>
+    <div class="const-emp-card">
+      <div class="const-emp-nome">Residencial Polaris</div>
+      <div class="const-emp-end">Av. Pedro Adams Filho, 3545 — Pátria Nova</div>
+      <div class="const-emp-stats">
+        <div class="const-stat"><strong>88</strong> unidades</div>
+        <div class="const-stat"><strong>23</strong> leads</div>
+        <div class="const-stat"><strong>9</strong> visitas</div>
+        <div class="const-stat"><strong>4</strong> aprovados</div>
+        <div class="const-stat"><strong>R$ 315k</strong> valor médio</div>
+      </div>
+    </div>
+    <div class="const-emp-card">
+      <div class="const-emp-nome">Residencial Vega</div>
+      <div class="const-emp-end">Rua Santa Maria, 50 — Rio Branco</div>
+      <div class="const-emp-stats">
+        <div class="const-stat"><strong>128</strong> unidades</div>
+        <div class="const-stat"><strong>15</strong> leads</div>
+        <div class="const-stat"><strong>6</strong> visitas</div>
+        <div class="const-stat"><strong>3</strong> aprovados</div>
+        <div class="const-stat"><strong>R$ 330k</strong> valor médio</div>
+      </div>
+    </div>
+    <div class="const-emp-card" style="border-left-color:var(--amber)">
+      <div class="const-emp-nome">Residencial Petra <span style="font-size:11px;color:var(--text-3);font-weight:400">— lançamento</span></div>
+      <div class="const-emp-end">Pátria Nova — endereço a confirmar</div>
+      <div class="const-emp-stats">
+        <div class="const-stat"><strong>9</strong> leads</div>
+        <div class="const-stat"><strong>3</strong> visitas</div>
+        <div class="const-stat"><strong>2</strong> aprovados</div>
+        <div class="const-stat"><strong>R$ 315k</strong> valor médio</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Corretores que venderam para você</div>
+    <div class="cor-table-row">
+      <div class="avatar av-b" style="width:34px;height:34px;font-size:12px">RS</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:500;color:var(--text)">Rafael Souza · CRECI 12345-F</div>
+        <div style="font-size:11px;color:var(--text-3)">23 leads · 8 visitas · 3 aprovações</div>
+        <div class="bar-wrap" style="width:100%;margin-top:4px"><div class="bar-fill" style="width:92%;background:var(--green)"></div></div>
+      </div>
+      <div style="text-align:right;flex-shrink:0"><div style="font-size:13px;font-weight:500;color:var(--red)">R$ 725 dev.</div><span class="badge-debito">Em atraso</span></div>
+    </div>
+    <div class="cor-table-row">
+      <div class="avatar av-g" style="width:34px;height:34px;font-size:12px">AM</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:500;color:var(--text)">Ana Müller · CRECI 23456-F</div>
+        <div style="font-size:11px;color:var(--text-3)">15 leads · 6 visitas · 2 aprovações</div>
+        <div class="bar-wrap" style="width:100%;margin-top:4px"><div class="bar-fill" style="width:78%;background:var(--green)"></div></div>
+      </div>
+      <div style="text-align:right;flex-shrink:0"><div style="font-size:13px;font-weight:500;color:var(--green)">Em dia</div><span class="badge-ok">Pago</span></div>
+    </div>
+    <div class="cor-table-row" style="border-bottom:none">
+      <div class="avatar av-a" style="width:34px;height:34px;font-size:12px">CL</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:500;color:var(--text)">Carlos Lima · CRECI 34567-F</div>
+        <div style="font-size:11px;color:var(--text-3)">9 leads · 4 visitas · 1 aprovação</div>
+        <div class="bar-wrap" style="width:100%;margin-top:4px"><div class="bar-fill" style="width:55%;background:var(--green)"></div></div>
+      </div>
+      <div style="text-align:right;flex-shrink:0"><div style="font-size:13px;font-weight:500;color:var(--red)">R$ 280 dev.</div><span class="badge-debito">Em atraso</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Faturamento da plataforma — maio/2026</div>
+    <div class="fin-row"><span class="fin-label">47 leads × R$ 15</span><span class="fin-val">R$ 705</span></div>
+    <div class="fin-row"><span class="fin-label">18 visitas × R$ 50</span><span class="fin-val">R$ 900</span></div>
+    <div class="fin-row"><span class="fin-label">9 aprovações × R$ 250</span><span class="fin-val">R$ 2.250</span></div>
+    <div class="fin-row" style="border-top:2px solid var(--border);margin-top:4px;padding-top:12px"><span style="font-size:14px;font-weight:500">Total gerado</span><span style="font-size:15px;font-weight:600;color:var(--text)">R$ 3.855</span></div>
+    <div class="fin-row"><span class="fin-label">Recebido</span><span class="fin-green">R$ 1.755</span></div>
+    <div class="fin-row" style="border-bottom:none"><span class="fin-label">Em aberto</span><span class="fin-red">R$ 2.100</span></div>
+  </div>
+
+</div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     PORTAL IMOBILIÁRIA
+════════════════════════════════════════ -->
+<div class="page" id="portal-imobiliaria">
+<div class="container">
+
+  <!-- HEADER IMOBILIÁRIA -->
+  <div class="card">
+    <div class="const-header">
+      <div class="const-logo" style="background:#EEF0FE;color:#2C3E9A;font-size:13px">IM</div>
+      <div style="flex:1">
+        <div style="font-family:'Sora',sans-serif;font-size:16px;font-weight:600;color:var(--text)">Imobiliária Novo Lar</div>
+        <div style="font-size:12px;color:var(--text-3)">CRECI-PJ 4521 · Novo Hamburgo — RS</div>
+        <div style="display:flex;gap:5px;margin-top:5px;flex-wrap:wrap">
+          <span class="pill pg">Ativa</span>
+          <span class="pill pb">5 corretores cadastrados</span>
+          <span class="pill" style="background:#EEF0FE;color:#2C3E9A">Parceira MCMV</span>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:11px;color:var(--text-3)">Saldo devedor</div>
+        <div style="font-family:'Sora',sans-serif;font-size:22px;font-weight:600;color:var(--red)">R$ 1.840</div>
+        <div style="font-size:11px;color:var(--text-3);margin-bottom:6px">vence 05/05/2026</div>
+        <div style="display:flex;gap:6px;margin-top:4px;justify-content:flex-end">
+          <button class="btn btn-secondary" style="padding:6px 12px;font-size:12px">Pagar Pix</button>
+          <button class="btn btn-secondary" style="padding:6px 12px;font-size:12px">Boleto</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MÉTRICAS GERAIS -->
+    <div class="metric-grid" style="margin-bottom:0">
+      <div class="metric"><div class="metric-num" style="color:var(--blue)">61</div><div class="metric-lbl">Leads recebidos</div></div>
+      <div class="metric"><div class="metric-num" style="color:var(--amber)">24</div><div class="metric-lbl">Visitas realizadas</div></div>
+      <div class="metric"><div class="metric-num" style="color:var(--green)">11</div><div class="metric-lbl">Clientes aprovados</div></div>
+      <div class="metric"><div class="metric-num">5</div><div class="metric-lbl">Corretores ativos</div></div>
+    </div>
+
+    <!-- ANÁLISES PELO CANAL -->
+    <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+      <div style="font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--text-3);margin-bottom:10px">Análises direto pelo canal — Meu Primeiro Imóvel</div>
+      <div class="metric-grid" style="margin-bottom:0">
+        <div class="metric" style="border-left:3px solid var(--blue)">
+          <div class="metric-num" style="color:var(--blue)">18</div>
+          <div class="metric-lbl">Análises enviadas</div>
+          <div style="font-size:11px;color:var(--text-3);margin-top:3px">sem vínculo: 6 · vinculadas: 12</div>
+        </div>
+        <div class="metric" style="border-left:3px solid var(--green)">
+          <div class="metric-num" style="color:var(--green)">12</div>
+          <div class="metric-lbl">Vinculadas à imob.</div>
+          <div style="font-size:11px;color:var(--text-3);margin-top:3px">7 aprovadas · 5 em análise</div>
+        </div>
+        <div class="metric" style="border-left:3px solid var(--amber)">
+          <div class="metric-num" style="color:var(--amber)">6</div>
+          <div class="metric-lbl">Análises livres</div>
+          <div style="font-size:11px;color:var(--text-3);margin-top:3px">sem imobiliária definida</div>
+        </div>
+        <div class="metric" style="border-left:3px solid #534AB7">
+          <div class="metric-num" style="color:#534AB7">61%</div>
+          <div class="metric-lbl">Taxa conversão canal</div>
+          <div style="font-size:11px;color:var(--text-3);margin-top:3px">vs. 13% média do mercado</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVEGAÇÃO CRM IMOBILIÁRIA -->
+  <div class="crm-nav" style="position:sticky;top:56px;z-index:50">
+    <div class="crm-tab active" onclick="imobTab('imob-dashboard',this)">Dashboard</div>
+    <div class="crm-tab" onclick="imobTab('imob-corretores',this)">Corretores</div>
+    <div class="crm-tab" onclick="imobTab('imob-leads',this)">Leads</div>
+    <div class="crm-tab" onclick="imobTab('imob-financeiro',this)">Financeiro</div>
+  </div>
+
+  <!-- IMOB DASHBOARD -->
+  <div class="crm-page active" id="imob-dashboard">
+    <div class="card">
+      <div class="card-title">Pipeline da imobiliária</div>
+      <div class="pipeline">
+        <div class="pipe-col"><div class="pipe-lbl">Novos leads</div><div class="pipe-num">14</div></div>
+        <div class="pipe-col"><div class="pipe-lbl">Em atendimento</div><div class="pipe-num">20</div></div>
+        <div class="pipe-col"><div class="pipe-lbl">Visita agendada</div><div class="pipe-num">8</div></div>
+        <div class="pipe-col"><div class="pipe-lbl">Em análise Caixa</div><div class="pipe-num">5</div></div>
+      </div>
+      <div style="font-size:11px;color:var(--text-3);margin-bottom:6px">Funil de conversão — maio/2026</div>
+      <div class="funnel-bar" style="background:var(--blue-light);color:var(--blue);width:100%">61 leads recebidos</div>
+      <div class="funnel-bar" style="background:var(--amber-light);color:var(--amber);width:72%">24 visitas realizadas · 39%</div>
+      <div class="funnel-bar" style="background:var(--green-light);color:var(--green-dark);width:42%">11 aprovações · 18%</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Últimas movimentações</div>
+      <div class="lead-row">
+        <div class="avatar av-b" style="width:34px;height:34px;font-size:12px">RS</div>
+        <div style="flex:1;min-width:0">
+          <div class="lead-nome">Rafael Souza atendeu Marina Santos</div>
+          <div class="lead-sub">Renda R$ 6.500 · Faixa 3 · Visita agendada — Polaris</div>
+          <div class="lead-badges"><span class="pill pa">Visita agendada</span><span class="pill pb">Faixa 3</span></div>
+        </div>
+        <div style="text-align:right;flex-shrink:0"><div style="font-size:13px;font-weight:500;color:var(--amber)">+R$ 65</div><div style="font-size:11px;color:var(--text-3)">01/05</div></div>
+      </div>
+      <div class="lead-row">
+        <div class="avatar av-g" style="width:34px;height:34px;font-size:12px">AM</div>
+        <div style="flex:1;min-width:0">
+          <div class="lead-nome">Ana Müller aprovou Carla Ferreira</div>
+          <div class="lead-sub">Aprovada Caixa · Res. Polaris · R$ 315.000</div>
+          <div class="lead-badges"><span class="pill pg">Aprovada</span><span class="pill pb">Faixa 3</span></div>
+        </div>
+        <div style="text-align:right;flex-shrink:0"><div style="font-size:13px;font-weight:500;color:var(--green)">+R$ 315</div><div style="font-size:11px;color:var(--text-3)">30/04</div></div>
+      </div>
+      <div class="lead-row" style="border-bottom:none">
+        <div class="avatar av-a" style="width:34px;height:34px;font-size:12px">CL</div>
+        <div style="flex:1;min-width:0">
+          <div class="lead-nome">Carlos Lima recebeu novo lead</div>
+          <div class="lead-sub">Pedro Oliveira · Renda R$ 7.100 · Pátria Nova</div>
+          <div class="lead-badges"><span class="pill pg">Novo lead</span></div>
+        </div>
+        <div style="text-align:right;flex-shrink:0"><div style="font-size:13px;font-weight:500;color:var(--green)">+R$ 15</div><div style="font-size:11px;color:var(--text-3)">29/04</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMOB CORRETORES -->
+  <div class="crm-page" id="imob-corretores">
+
+    <div class="card" style="margin-bottom:10px">
+      <div class="card-title">Corretores cadastrados — 5 ativos</div>
+
+      <!-- Corretor 1 -->
+      <div style="border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:14px">
+        <div style="display:flex;align-items:flex-start;gap:12px">
+          <div class="avatar av-b" style="width:42px;height:42px;font-size:14px;flex-shrink:0">RS</div>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:6px">
+              <div>
+                <div style="font-size:14px;font-weight:500;color:var(--text)">Rafael Souza</div>
+                <div style="font-size:12px;color:var(--text-3)">CRECI 12345-F · Novo Hamburgo</div>
+              </div>
+              <div style="text-align:right">
+                <span class="pill pg" style="font-size:12px">4.9 ★</span>
+                <div style="font-size:11px;color:var(--text-3);margin-top:3px">47 vendas totais</div>
+              </div>
+            </div>
+            <div class="stars" style="margin:5px 0">
+              <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+            </div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px">
+              <span class="pill pgy">Resposta rápida</span>
+              <span class="pill pb">23 leads este mês</span>
+              <span class="pill pg">Online agora</span>
+              <span class="pill" style="background:#FCEBEB;color:#791F1F">R$ 725 dev.</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 12px">
+              <div><div style="font-size:11px;color:var(--text-3)">Tempo de resposta</div><div class="bar-wrap" style="width:100%"><div class="bar-fill" style="width:98%"></div></div></div>
+              <div><div style="font-size:11px;color:var(--text-3)">Satisfação clientes</div><div class="bar-wrap" style="width:100%"><div class="bar-fill" style="width:96%"></div></div></div>
+              <div><div style="font-size:11px;color:var(--text-3)">Conhecimento MCMV</div><div class="bar-wrap" style="width:100%"><div class="bar-fill" style="width:100%"></div></div></div>
+              <div><div style="font-size:11px;color:var(--text-3)">Negociação</div><div class="bar-wrap" style="width:100%"><div class="bar-fill" style="width:92%"></div></div></div>
+              <div><div style="font-size:11px;color:var(--text-3)">Taxa de conversão</div><div class="bar-wrap" style="width:100%"><div class="bar-fill" style="width:94%"></div></div></div>
+              <div><div style="font-size:11px;color:var(--text-3)">Cancelamentos</div><div class="bar-wrap" style="width:100%"><div class="bar-fill" style="width:12%;background:var(--green)"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Corretor 2 -->
+      <div style="border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:14px">
+        <div style="display:flex;align-items:flex-start;gap:12px">
+          <div class="avatar av-g" style="width:42px;height:42px;font-size:14px;flex-shrink:0">AM</div>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:6px">
+              <div>
+                <div style="font-size:14px;font-weight:500;color:var(--text)">Ana Müller</div>
+                <div style="font-size:12px;color:var(--text-3)">CRECI 23456-F · Novo Hamburgo</div>
+              </div>
+              <div style="text-align:right">
+                <span class="pill pg" style="font-size:12px">4.7 ★</span>
+                <div style="font-size:11px;color:var(--text-3);margin-top:3px">31 vendas totais</div>
+              </div>
+            </div>
+            <div class="stars" style="margin:5px 0">
+              <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star star-e"></div>
+            </div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px">
+              <span class="pill pgy">Resp. em até 2h</span>
+              <span class="pill pb">15 leads este mês</span>
+              <span class="pill pg">Em dia</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 12px">
+              <div><div style="font-size:11px;color:var(--text-3)">Tempo de resposta</div><div class="bar-wrap" style="width:100%"><div class="bar-fill" style="width:80%"></div></div></div>
+              <div><div style="font-size:11px;color:var(--text-3)">Satisfação clientes</div><div class="bar-wrap" style="width:100%"><div class="bar-fill" style="width:94%"></div></div></div>
+              <div><div style="font-size:11px;color:var(--text-3)">Conhecimento MCMV</div><div class="bar-wrap" style="width:100%"><div class="bar-fill" style="width:90%"></div></div></div>
+              <div><div style="font-size:11px;color:var(--text-3)">Negociação</div><div class="bar-wrap" style="width:100%"><div class="bar-fill" style="width:88%"></div></div></div>
+              <div><div style="font-size:11px;color:var(--text-3)">Taxa de conversão</div><div class="bar-wrap" style="width:100%"><div class="bar-fill" style="width:78%"></div></div></div>
+              <div><div style="font-size:11px;color:var(--text-3)">Cancelamentos</div><div class="bar-wrap" style="width:100%"><div class="bar-fill" style="width:8%;background:var(--green)"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Corretor 3 -->
+      <div style="padding-bottom:0">
+        <div style="display:flex;align-items:flex-start;gap:12px">
+          <div class="avatar av-a" style="width:42px;height:42px;font-size:14px;flex-shrink:0">CL</div>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:6px">
+              <div>
+                <div style="font-size:14px;font-weight:500;color:var(--text)">Carlos Lima</div>
+                <div style="font-size:12px;color:var(--text-3)">CRECI 34567-F · Novo Hamburgo</div>
+              </div>
+              <div style="text-align:right">
+                <span class="pill pg" style="font-size:12px">4.5 ★</span>
+                <div style="font-size:11px;color:var(--text-3);margin-top:3px">22 vendas totais</div>
+              </div>
+            </div>
+            <div class="stars" style="margin:5px 0">
+              <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star star-e"></div>
+            </div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px">
+              <span class="pill pgy">Resp. em até 4h</span>
+              <span class="pill pb">9 leads este mês</span>
+              <span class="pill" style="background:#FCEBEB;color:#791F1F">R$ 280 dev.</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 12px">
+              <div><div style="font-size:11px;color:var(--text-3)">Tempo de resposta</div><div class="bar-wrap" style="width:100%"><div class="bar-fill" style="width:70%"></div></div></div>
+              <div><div style="font-size:11px;color:var(--text-3)">Satisfação clientes</div><div class="bar-wrap" style="width:100%"><div class="bar-fill" style="width:88%"></div></div></div>
+              <div><div style="font-size:11px;color:var(--text-3)">Conhecimento MCMV</div><div class="bar-wrap" style="width:100%"><div class="bar-fill" style="width:85%"></div></div></div>
+              <div><div style="font-size:11px;color:var(--text-3)">Negociação</div><div class="bar-wrap" style="width:100%"><div class="bar-fill" style="width:82%"></div></div></div>
+              <div><div style="font-size:11px;color:var(--text-3)">Taxa de conversão</div><div class="bar-wrap" style="width:100%"><div class="bar-fill" style="width:72%"></div></div></div>
+              <div><div style="font-size:11px;color:var(--text-3)">Cancelamentos</div><div class="bar-wrap" style="width:100%"><div class="bar-fill" style="width:15%;background:var(--green)"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CADASTRO DE NOVO CORRETOR -->
+    <div class="card">
+      <div class="card-title">Cadastrar novo corretor</div>
+      <div class="form-row">
+        <div class="field"><label>Nome completo</label><input type="text" placeholder="Ex: Fernanda Costa"></div>
+        <div class="field"><label>CRECI</label><input type="text" placeholder="Ex: 54321-F"></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>WhatsApp</label><input type="tel" placeholder="(51) 99999-9999"></div>
+        <div class="field"><label>E-mail</label><input type="email" placeholder="corretor@email.com"></div>
+      </div>
+      <div class="field">
+        <label>Bairros de atuação em NH</label>
+        <input type="text" placeholder="Ex: Canudos, Rondônia, Pátria Nova">
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Faixas MCMV que atende</label>
+          <select>
+            <option>Todas as faixas</option>
+            <option>Faixas 1 e 2</option>
+            <option>Faixas 2 e 3</option>
+            <option>Faixas 3 e 4</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Recebe leads pelo canal?</label>
+          <select>
+            <option>Sim — aceita leads da plataforma</option>
+            <option>Não — somente gestão interna</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="alert('Corretor cadastrado com sucesso! Ele receberá um e-mail de acesso.')">Cadastrar corretor →</button>
+    </div>
+  </div>
+
+  <!-- IMOB LEADS -->
+  <div class="crm-page" id="imob-leads">
+    <div class="tab-sub">
+      <button class="tab-sub-btn active" onclick="imobSubTab('imob-ativos',this)">Ativos (47)</button>
+      <button class="tab-sub-btn" onclick="imobSubTab('imob-aprovados',this)">Aprovados (11)</button>
+      <button class="tab-sub-btn" onclick="imobSubTab('imob-perdidos',this)">Perdidos (7)</button>
+    </div>
+    <div class="tab-sub-content active" id="imob-ativos">
+      <div class="card">
+        <div class="lead-row">
+          <div class="avatar av-g" style="width:34px;height:34px;font-size:12px">MS</div>
+          <div style="flex:1;min-width:0">
+            <div class="lead-nome">Marina Santos · 28 anos</div>
+            <div class="lead-sub">Renda R$ 6.500 · Solteira · 1 filho · FGTS R$ 8.200</div>
+            <div class="lead-badges"><span class="pill pa">Visita agendada</span><span class="pill pb">Faixa 3</span><span class="pill pgy">Corretor: Rafael S.</span></div>
+          </div>
+          <div style="text-align:right;flex-shrink:0"><div class="fin-red">R$ 65</div><div style="font-size:11px;color:var(--text-3)">lead+visita</div></div>
+        </div>
+        <div class="lead-row">
+          <div class="avatar av-b" style="width:34px;height:34px;font-size:12px">PO</div>
+          <div style="flex:1;min-width:0">
+            <div class="lead-nome">Pedro Oliveira · 34 anos</div>
+            <div class="lead-sub">Renda conjunta R$ 7.100 · Casado · Pátria Nova</div>
+            <div class="lead-badges"><span class="pill pg">Novo lead</span><span class="pill pb">Faixa 3</span><span class="pill pgy">Corretor: Carlos L.</span></div>
+          </div>
+          <div style="text-align:right;flex-shrink:0"><div class="fin-red">R$ 15</div><div style="font-size:11px;color:var(--text-3)">lead</div></div>
+        </div>
+        <div class="lead-row" style="border-bottom:none">
+          <div class="avatar av-a" style="width:34px;height:34px;font-size:12px">JR</div>
+          <div style="flex:1;min-width:0">
+            <div class="lead-nome">Juliana Ramos · 29 anos</div>
+            <div class="lead-sub">Renda R$ 8.100 · Casada · 2 filhos · Renda informal</div>
+            <div class="lead-badges"><span class="pill pa">Em atendimento</span><span class="pill pr">Informal</span><span class="pill pgy">Corretor: Ana M.</span></div>
+          </div>
+          <div style="text-align:right;flex-shrink:0"><div class="fin-red">R$ 15</div><div style="font-size:11px;color:var(--text-3)">lead</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-sub-content" id="imob-aprovados">
+      <div class="card">
+        <div class="lead-row">
+          <div class="avatar" style="width:34px;height:34px;font-size:12px;background:#EEEDFE;color:#3C3489">CF</div>
+          <div style="flex:1;min-width:0">
+            <div class="lead-nome">Carla Ferreira · 36 anos</div>
+            <div class="lead-sub">Aprovada Caixa · Res. Polaris · R$ 315.000</div>
+            <div class="lead-badges"><span class="pill pg">Aprovada</span><span class="pill pgy">Corretor: Ana M.</span></div>
+          </div>
+          <div style="text-align:right;flex-shrink:0"><div style="font-size:13px;font-weight:500;color:var(--green)">R$ 315</div></div>
+        </div>
+        <div class="lead-row" style="border-bottom:none">
+          <div class="avatar av-g" style="width:34px;height:34px;font-size:12px">TS</div>
+          <div style="flex:1;min-width:0">
+            <div class="lead-nome">Tiago Silva · 32 anos</div>
+            <div class="lead-sub">Aprovado Caixa · Res. Dublin · R$ 220.000</div>
+            <div class="lead-badges"><span class="pill pg">Aprovado</span><span class="pill pgy">Corretor: Rafael S.</span></div>
+          </div>
+          <div style="text-align:right;flex-shrink:0"><div style="font-size:13px;font-weight:500;color:var(--green)">R$ 315</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-sub-content" id="imob-perdidos">
+      <div class="card">
+        <div class="lead-row" style="border-bottom:none">
+          <div class="avatar av-a" style="width:34px;height:34px;font-size:12px">BN</div>
+          <div style="flex:1;min-width:0">
+            <div class="lead-nome">Bruno Nunes · 27 anos</div>
+            <div class="lead-sub">Reprovado Caixa — score baixo</div>
+            <div class="lead-badges"><span class="pill pr">Reprovado</span><span class="pill pgy">Corretor: Carlos L.</span></div>
+          </div>
+          <div style="text-align:right;flex-shrink:0"><div class="fin-red">R$ 65</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMOB FINANCEIRO -->
+  <div class="crm-page" id="imob-financeiro">
+    <div class="card">
+      <div class="card-title">Tabela de cobrança — imobiliária</div>
+      <div style="background:var(--bg);border-radius:var(--radius-sm);padding:12px 14px">
+        <div class="fin-row"><div><div style="font-size:13px;font-weight:500">Lead recebido</div><div style="font-size:11px;color:var(--text-3)">cobrado ao receber o contato do cliente</div></div><span class="pill pb">R$ 15 / lead</span></div>
+        <div class="fin-row"><div><div style="font-size:13px;font-weight:500">Visita realizada</div><div style="font-size:11px;color:var(--text-3)">após visita registrada no sistema</div></div><span class="pill pa">R$ 50 / visita</span></div>
+        <div class="fin-row" style="border-bottom:none"><div><div style="font-size:13px;font-weight:500">Cliente aprovado</div><div style="font-size:11px;color:var(--text-3)">após aprovação Caixa confirmada</div></div><span class="pill pg">R$ 250 / aprovação</span></div>
+      </div>
+      <div style="margin-top:10px;padding:10px 12px;background:var(--blue-light);border-radius:var(--radius-sm);font-size:12px;color:var(--blue)">
+        ℹ️ A cobrança é consolidada pela imobiliária — cada corretor não paga individualmente. O total é faturado mensalmente para o CNPJ da imobiliária.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Fatura consolidada — maio/2026</div>
+      <div style="font-size:11px;color:var(--text-3);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em">Por corretor</div>
+
+      <div style="background:var(--bg);border-radius:var(--radius-sm);padding:10px 14px;margin-bottom:8px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+          <span style="font-size:13px;font-weight:500;color:var(--text)">Rafael Souza</span>
+          <span class="fin-red">R$ 1.495</span>
+        </div>
+        <div style="font-size:11px;color:var(--text-3)">23 leads (R$ 345) + 8 visitas (R$ 400) + 3 aprovações (R$ 750)</div>
+      </div>
+      <div style="background:var(--bg);border-radius:var(--radius-sm);padding:10px 14px;margin-bottom:8px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+          <span style="font-size:13px;font-weight:500;color:var(--text)">Ana Müller</span>
+          <span class="fin-red">R$ 1.025</span>
+        </div>
+        <div style="font-size:11px;color:var(--text-3)">15 leads (R$ 225) + 6 visitas (R$ 300) + 2 aprovações (R$ 500)</div>
+      </div>
+      <div style="background:var(--bg);border-radius:var(--radius-sm);padding:10px 14px;margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+          <span style="font-size:13px;font-weight:500;color:var(--text)">Carlos Lima</span>
+          <span class="fin-red">R$ 560</span>
+        </div>
+        <div style="font-size:11px;color:var(--text-3)">9 leads (R$ 135) + 4 visitas (R$ 200) + 1 aprovação (R$ 250) - desconto (R$ 25)</div>
+      </div>
+
+      <div class="fin-row" style="border-top:2px solid var(--border);padding-top:12px"><span style="font-size:14px;font-weight:500">Total bruto</span><span style="font-size:15px;font-weight:600;color:var(--red)">R$ 3.080</span></div>
+      <div class="fin-row"><span class="fin-label">Já pago</span><span class="fin-green">- R$ 1.240</span></div>
+      <div class="fin-row" style="border-bottom:none"><span style="font-size:14px;font-weight:500">Saldo devedor</span><span style="font-size:17px;font-weight:600;color:var(--red)">R$ 1.840</span></div>
+      <div style="font-size:11px;color:var(--text-3);margin-top:8px">Vencimento: 05/05/2026 · CNPJ faturado</div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn btn-primary" style="margin:0">Pagar via Pix →</button>
+        <button class="btn btn-secondary">Gerar Boleto</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Histórico</div>
+      <div class="fin-row"><span class="fin-label">Abril/2026</span><span class="fin-green">Pago · R$ 2.640</span></div>
+      <div class="fin-row"><span class="fin-label">Março/2026</span><span class="fin-green">Pago · R$ 1.920</span></div>
+      <div class="fin-row" style="border-bottom:none"><span class="fin-label">Fevereiro/2026</span><span class="fin-green">Pago · R$ 1.380</span></div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+
+
+
+<script>
+// ═══════════════════════════════════════
+// RADAR MCMV v2 — Script Principal
+// ═══════════════════════════════════════
+const EMP_GEO = {"EMP_001": {"cod": "EMP_001", "nome": "Viena", "cidade": "Novo Hamburgo", "lat": -29.7039136, "lng": -51.1104597, "valor": 236720, "renda": 4400, "entrega": "Jan/2029", "unidades": 292, "entrada": false, "audio": "https://drive.google.com/file/d/1gmsicSWTtxr2x5WH_GndN6aNNEHxkeX0/view", "pdf": "https://drive.google.com/file/d/1Mu8lJj16DVIuSSAPnmp4plJAiTSR0kq8/view", "maps": "https://maps.app.goo.gl/opLzjfJp5wwE68cKA"}, "EMP_002": {"cod": "EMP_002", "nome": "Dublin", "cidade": "Novo Hamburgo", "lat": -29.6774527, "lng": -51.0910212, "valor": 223024, "renda": 4400, "entrega": "Mai/2029", "unidades": 113, "entrada": false, "audio": "https://drive.google.com/file/d/1TTb1VtvVZ_D6v0LVmNa_tLXgQ42hKrM8/view", "pdf": "https://drive.google.com/file/d/1TTb1VtvVZ_D6v0LVmNa_tLXgQ42hKrM8/view", "maps": "https://maps.app.goo.gl/r2WAvTmKj3KQr8Hs8"}, "EMP_003": {"cod": "EMP_003", "nome": "Petra", "cidade": "Novo Hamburgo", "lat": -29.6978, "lng": -51.1355, "valor": 312000, "renda": 6000, "entrega": "Jun/2029", "unidades": 31, "entrada": false, "audio": "https://drive.google.com/file/d/1ZHnwOIMtqAG8OBz-93R7MSrMfRSlMcYL/view", "pdf": "https://drive.google.com/file/d/1uPOVvcaHn-Vh_G4bQillEu2VIwFf4oyP/view", "maps": "https://maps.app.goo.gl/TcJ5oCLr8qmn5ZFF9"}, "EMP_004": {"cod": "EMP_004", "nome": "Vega", "cidade": "Novo Hamburgo", "lat": -29.6911287, "lng": -51.1372811, "valor": 324800, "renda": 6000, "entrega": "Mar/2028", "unidades": 17, "entrada": true, "audio": "https://drive.google.com/file/d/1XsF0B28E0bgba-QOyWPtTvnNRtQtPJ9w/view", "pdf": "https://drive.google.com/file/d/1XsF0B28E0bgba-QOyWPtTvnNRtQtPJ9w/view", "maps": "https://maps.app.goo.gl/hQhZm3QDG2VibnCr6"}, "EMP_005": {"cod": "EMP_005", "nome": "Polaris", "cidade": "Novo Hamburgo", "lat": -29.7003682, "lng": -51.1318374, "valor": 316000, "renda": 6000, "entrega": "Set/2028", "unidades": 13, "entrada": false, "audio": "https://drive.google.com/file/d/1yzuCaeo-tdPDdLdHSa_PfOpJHzX18LGv/view", "pdf": "https://drive.google.com/file/d/1yzuCaeo-tdPDdLdHSa_PfOpJHzX18LGv/view", "maps": "https://maps.app.goo.gl/RHKXq4jepdn3s3WL8"}, "EMP_006": {"cod": "EMP_006", "nome": "Vision Square", "cidade": "Novo Hamburgo", "lat": -29.7195897, "lng": -51.1292662, "valor": 295000, "renda": 6000, "entrega": "Dez/2027", "unidades": 16, "entrada": false, "audio": "https://drive.google.com/file/d/1kz8dJB8yHJk4W74DZyE3WgrZRTiyTW-W/view", "pdf": "https://drive.google.com/file/d/1kz8dJB8yHJk4W74DZyE3WgrZRTiyTW-W/view", "maps": "https://maps.app.goo.gl/2F47KHeZXJEG6epX9"}, "EMP_007": {"cod": "EMP_007", "nome": "Sky", "cidade": "São Leopoldo", "lat": -29.7708772, "lng": -51.1175702, "valor": 246000, "renda": 4400, "entrega": "Jul/2027", "unidades": 15, "entrada": true, "audio": "https://drive.google.com/file/d/1UZwoLoDOipMNphRvFKl98xDdHo_1OOQ1/view", "pdf": "https://drive.google.com/file/d/1BqS7I1L-hKzP4CMDmUj8cCaQKjTApVxo/view", "maps": "https://maps.app.goo.gl/d9uX8ZQ3gKX1G3yT6"}, "EMP_008": {"cod": "EMP_008", "nome": "Milão", "cidade": "São Leopoldo", "lat": -29.7614163, "lng": -51.1074149, "valor": 224616, "renda": 4400, "entrega": "Jan/2029", "unidades": 112, "entrada": false, "audio": "https://drive.google.com/file/d/1zT8zUoTRg93dcvcNlRzV-GrFmdJM3_Bd/view", "pdf": "https://drive.google.com/file/d/1MSujDQaUQR_fuqb9kw3D7pi7bEjZOelj/view", "maps": "https://maps.app.goo.gl/RwPKpYEVdaqXCe1W7"}, "EMP_009": {"cod": "EMP_009", "nome": "Sunset", "cidade": "São Leopoldo", "lat": -29.7671666, "lng": -51.1069005, "valor": 260000, "renda": 4400, "entrega": "Ago/2028", "unidades": 94, "entrada": true, "audio": "https://drive.google.com/file/d/1a2PV8ZXVCRvOgYnF7TI2zwmAlnIZasf-/view", "pdf": "https://drive.google.com/file/d/1gEIgc0IbepauqI_c6L75sdds94Zt5aLB/view", "maps": "https://maps.app.goo.gl/egYosQivihYnYyCa6"}, "EMP_010": {"cod": "EMP_010", "nome": "Athena", "cidade": "São Leopoldo", "lat": -29.7631126, "lng": -51.1501329, "valor": 260766, "renda": 4400, "entrega": "Mai/2029", "unidades": 152, "entrada": false, "audio": "https://drive.google.com/file/d/1y5lF7kII80hhbYFjrCG_R3AfgiJoaZ2C/view", "pdf": "https://drive.google.com/file/d/13Cqc5HYBAlCg2T2lAuxFmTgUHAKIA0wT/view", "maps": "https://maps.app.goo.gl/gNgBv6rRHjcLouCm8"}, "EMP_011": {"cod": "EMP_011", "nome": "Acqua Danubio", "cidade": "Canoas", "lat": -29.9450922, "lng": -51.18062, "valor": 226240, "renda": 4400, "entrega": "Fev/2027", "unidades": 71, "entrada": false, "audio": "https://drive.google.com/file/d/1asS7rrS82EvIb1Tb1KCJbD-wtWXNXyS7/view", "pdf": "https://drive.google.com/file/d/1dnK-u27gdnWOR3voAyRqm_oLn4ik6IEp/view", "maps": "https://maps.app.goo.gl/BCoi1T2NUpHgWkvEA"}, "EMP_012": {"cod": "EMP_012", "nome": "Parque Ventura III", "cidade": "Canoas", "lat": -29.927759, "lng": -51.186996, "valor": 219828, "renda": 4400, "entrega": "Mai/2027", "unidades": 156, "entrada": false, "audio": "https://drive.google.com/file/d/1hnCBqtmvVSWkRqv0szxvwnUe3O18klSU/view", "pdf": "https://drive.google.com/file/d/1IbFlEB6vejLsN8A-UWVayPn_tHli8TRL/view", "maps": "https://maps.app.goo.gl/qffR7tcpyrmSjgSz7"}, "EMP_013": {"cod": "EMP_013", "nome": "Porto Bello", "cidade": "Canoas", "lat": -29.9509211, "lng": -51.181087, "valor": 250000, "renda": 4400, "entrega": "Dez/2026", "unidades": 0, "entrada": false, "audio": "https://drive.google.com/file/d/14_3DZV6ISSDPcNtuTKhkKD51CW7Shgfz/view", "pdf": "https://drive.google.com/file/d/1999yqpGARRhw9DW0rTXxk5pjpauhGYWi/view", "maps": "https://maps.app.goo.gl/YMcqNXbMe81jti2EA"}, "EMP_014": {"cod": "EMP_014", "nome": "Porto dos Lírios", "cidade": "Canoas", "lat": -29.9026405, "lng": -51.1505555, "valor": 240000, "renda": 4400, "entrega": "A definir", "unidades": 0, "entrada": false, "audio": "https://drive.google.com/file/d/1bFIwKBn9ezQgO-384KGk-o_Tz60G0m5P/view", "pdf": "https://drive.google.com/file/d/1HFgIyDaRhGpzyE3ffKTR35Rb1O8R49NS/view", "maps": "https://maps.app.goo.gl/Tki7QbdDAyd3yYgv9"}, "EMP_015": {"cod": "EMP_015", "nome": "Ares", "cidade": "Canoas", "lat": -29.9211376, "lng": -51.1922949, "valor": 371000, "renda": 7500, "entrega": "Dez/2028", "unidades": 84, "entrada": true, "audio": "https://drive.google.com/file/d/19Ai_mUTe7dSOFxShKwekNzZSMatWiAey/view", "pdf": "https://drive.google.com/file/d/1314Yx8pYE9KNud5OBvAlO1vxzE-Pkqzo/view", "maps": "https://maps.app.goo.gl/FZ2NauDteaeczZtt5"}, "EMP_016": {"cod": "EMP_016", "nome": "Ora", "cidade": "Canoas", "lat": -29.8896174, "lng": -51.1741235, "valor": 271000, "renda": 4400, "entrega": "Dez/2028", "unidades": 113, "entrada": false, "audio": "https://drive.google.com/file/d/1HefHEe9fEoRN2J0UNnAEvcTxGVx9RrLG/view", "pdf": "https://drive.google.com/file/d/1bh_V54lSIY5JnBa8mClUyaHF4gRrC1E9/view", "maps": "https://maps.app.goo.gl/vhrLMqme683YHQJZ7"}, "EMP_017": {"cod": "EMP_017", "nome": "Urban", "cidade": "Canoas", "lat": -29.9236296, "lng": -51.1860718, "valor": 368100, "renda": 7500, "entrega": "Ago/2027", "unidades": 25, "entrada": true, "audio": "https://drive.google.com/file/d/1V8OTyX9f9vELdvGb5nutQS2PRlhkShAm/view", "pdf": "https://drive.google.com/file/d/1UYlr2WmSpahmdjP2p_2dYaPKV1VIEZ5Q/view", "maps": "https://maps.app.goo.gl/WvbgTY6CSDnCF8VcA"}, "EMP_018": {"cod": "EMP_018", "nome": "Napoles", "cidade": "Canoas", "lat": -29.928425, "lng": -51.1510771, "valor": 260000, "renda": 4400, "entrega": "Jun/2028", "unidades": 0, "entrada": false, "audio": "https://drive.google.com/file/d/1cb05Lo6cv9LfVGgX6sTf7DjpI5n6uND2/view", "pdf": "https://drive.google.com/file/d/1Absu6QI8VpXuDfeLO5OLbMUak4vpSP-3/view", "maps": "https://maps.app.goo.gl/qf6bgk5bkFzQVhBd6"}, "EMP_019": {"cod": "EMP_019", "nome": "Open Major", "cidade": "Canoas", "lat": -29.9048473, "lng": -51.1736869, "valor": 252407, "renda": 4400, "entrega": "A definir", "unidades": 0, "entrada": false, "audio": "https://drive.google.com/file/d/1ISHk9kSaN0TsDJbVp-nv_1_pOmg49xN2/view", "pdf": "https://drive.google.com/file/d/1XmpB0C-6oLwQi03uEdreKvIbRA7qZhzz/view", "maps": "https://maps.app.goo.gl/Kx8BE8Jr191ogbS47"}, "EMP_020": {"cod": "EMP_020", "nome": "Linq", "cidade": "Canoas", "lat": -29.9026405, "lng": -51.1505555, "valor": 307418, "renda": 6000, "entrega": "Dez/2027", "unidades": 9, "entrada": false, "audio": "https://drive.google.com/file/d/1lLtGJL7fdN0kb4Pbj0fYssH_OqqEYYCr/view", "pdf": "https://drive.google.com/file/d/1saCh7WMyveC9UqqQcJnGs4pCj7Pqmduf/view", "maps": "https://maps.app.goo.gl/nRUnkPuPao5Mjpwi7"}, "EMP_021": {"cod": "EMP_021", "nome": "San Diego", "cidade": "Gravataí", "lat": -29.9235583, "lng": -51.0187342, "valor": 235150, "renda": 4400, "entrega": "Mai/2028", "unidades": 80, "entrada": false, "audio": "https://drive.google.com/file/d/1RFpYNkmDVXtSvQE3Ka_OVYOQLEXfRmm4/view", "pdf": "https://drive.google.com/file/d/1OcdzTfkJvEWA8V9_01pJgqDJ5yq-IrfK/view", "maps": "https://maps.app.goo.gl/TC3URGBV5RpxVt5PA"}, "EMP_022": {"cod": "EMP_022", "nome": "Arty Park", "cidade": "Gravataí", "lat": -29.9527905, "lng": -50.9977494, "valor": 240000, "renda": 4400, "entrega": "A definir", "unidades": 0, "entrada": false, "audio": "https://drive.google.com/file/d/12YAZ8zVytRZDhdmEMWA5aJXD6WpO4j9L/view", "pdf": "https://drive.google.com/file/d/15-dZoAdxCKW_Ec6Me3m-jEjiWu179A4G/view", "maps": "https://maps.app.goo.gl/kN2PDHkA6D9EUVzR6"}, "EMP_023": {"cod": "EMP_023", "nome": "Vivarte", "cidade": "Gravataí", "lat": -29.9136342, "lng": -51.0583951, "valor": 244100, "renda": 4400, "entrega": "Mar/2028", "unidades": 11, "entrada": true, "audio": "https://drive.google.com/file/d/15nFXqpByDnduTuGII8IiH-eoigxE-Lca/view", "pdf": "https://drive.google.com/file/d/1ca6YHqHWI6E2dQB4uGBbMu3mvfV3qtoc/view", "maps": "https://maps.app.goo.gl/uc43z6uxapa87xJo8"}, "EMP_024": {"cod": "EMP_024", "nome": "Lisboa", "cidade": "Sapucaia do Sul", "lat": -29.8436149, "lng": -51.1255909, "valor": 187564, "renda": 4400, "entrega": "Abr/2029", "unidades": 208, "entrada": false, "audio": "https://drive.google.com/file/d/1e6kPJn91KiU13tDYVSQxmRt4rluSRn9J/view", "pdf": "https://drive.google.com/file/d/1ejlaQu4gxLJ8_mZJ58NQyQA1KQU5iwc3/view", "maps": "https://maps.app.goo.gl/TbPGQNegxXUWsQJEA"}, "EMP_025": {"cod": "EMP_025", "nome": "Vértice", "cidade": "Esteio", "lat": -29.8544492, "lng": -51.1309382, "valor": 245000, "renda": 4400, "entrega": "Fev/2029", "unidades": 0, "entrada": false, "audio": "https://drive.google.com/file/d/1ZsUOsAhBiaOXCrR371SfaDH9LaPhCGt7/view", "pdf": "https://drive.google.com/file/d/1f88793QqdG-nyW2taBQs5R0jrkeEV60S/view", "maps": "https://maps.app.goo.gl/4FDVRgiLY8U7JiYo6"}};
+const GMAPS_KEY = 'AIzaSyCuGhs8ciC-n197WJDdt42A1azvvaAhgnE';
+const CIDADE_CENTRO = {"Novo Hamburgo": {"lat": -29.6956, "lng": -51.1178, "zoom": 13}, "São Leopoldo": {"lat": -29.7656, "lng": -51.1283, "zoom": 13}, "Canoas": {"lat": -29.9218, "lng": -51.1714, "zoom": 12}, "Gravataí": {"lat": -29.938, "lng": -51.0196, "zoom": 12}, "Sapucaia do Sul": {"lat": -29.849, "lng": -51.1283, "zoom": 13}, "Esteio": {"lat": -29.8544, "lng": -51.1309, "zoom": 14}};
+let _gmap=null,_gmarkers=[],_gmapsReady=false,_gmapsCarregando=false;
+let _cidadeAtiva='Novo Hamburgo',_lndRenda=0,_lndComConj=false,_lndEmpSel=null,_lndPrimeiro='sim';
+
+function initGMap(){
+  _gmapsReady=true;
+  var cv=document.getElementById('gmap-canvas');
+  if(!cv){ console.warn('gmap-canvas não encontrado'); return; }
+  // Esconder msg de loading
+  var msg=document.getElementById('gmap-loading-msg');
+  if(msg) msg.style.display='none';
+  var c=CIDADE_CENTRO[_cidadeAtiva]||CIDADE_CENTRO['Novo Hamburgo'];
+  _gmap=new google.maps.Map(cv,{
+    center:{lat:c.lat,lng:c.lng},zoom:c.zoom,
+    mapTypeId:'roadmap',mapTypeControl:false,streetViewControl:false,fullscreenControl:false,
+    styles:[
+      {featureType:'poi',elementType:'labels',stylers:[{visibility:'off'}]},
+      {featureType:'transit',stylers:[{visibility:'off'}]},
+      {featureType:'water',elementType:'geometry',stylers:[{color:'#b8ddf0'}]},
+    ]
+  });
+  // Trigger resize — garante renderização correta após display:none -> block
+  google.maps.event.trigger(_gmap,'resize');
+  _gmap.setCenter({lat:c.lat,lng:c.lng});
+  renderPins(lndRendaTotal());
+}
+
+function lndRendaTotal(){
+  const r1=parseFloat(document.getElementById('lnd-renda')?.value)||0;
+  const r2=_lndComConj?(parseFloat(document.getElementById('lnd-renda-conj')?.value)||0):0;
+  return r1+r2;
+}
+
+function lndSelConjuge(sim){
+  _lndComConj=sim;
+  const fc=document.getElementById('lnd-conj-form');
+  if(fc)fc.style.display=sim?'block':'none';
+  const on='flex:1;padding:7px;border-radius:8px;border:1.5px solid #1A6B3C;background:#1A6B3C;color:#fff;font-size:12px;font-weight:700;cursor:pointer;font-family:DM Sans,sans-serif';
+  const off='flex:1;padding:7px;border-radius:8px;border:1.5px solid #ddd;background:#fff;color:#555;font-size:12px;font-weight:700;cursor:pointer;font-family:DM Sans,sans-serif';
+  const s=document.getElementById('lnd-conj-sim');
+  const n=document.getElementById('lnd-conj-nao');
+  if(s)s.style.cssText=sim?on:off;
+  if(n)n.style.cssText=sim?off:on;
+  lndUpdFaixa();
+}
+
+function lndUpdFaixa(){
+  const r=lndRendaTotal();
+  const h=document.getElementById('lnd-faixa-hint');
+  if(!h)return;
+  if(!r){h.textContent='';return;}
+  let f=r<=3200?'Faixa 1 — subsídio máximo':r<=5000?'Faixa 2 — bom subsídio':r<=9600?'Faixa 3 — imóvel até R$ 400k':r<=13000?'Faixa 4 — imóvel até R$ 600k':'⚠ Acima do limite MCMV';
+  const t=_lndComConj?` · Total: R$ ${r.toLocaleString('pt-BR')}`:'';
+  h.textContent=f+t;
+}
+
+function renderPins(renda){
+  if(!_gmap||!_gmapsReady)return;
+  _gmarkers.forEach(m=>{try{m.setMap(null)}catch(e){}});
+  _gmarkers=[];
+  Object.values(EMP_GEO).filter(e=>e.cidade===_cidadeAtiva).forEach(e=>{
+    const temR=renda>0,ok=!temR||renda>=e.renda,semE=!e.entrada&&ok;
+    const cor=semE?'#1A6B3C':(ok?'#C62828':'#9E9E9E');
+    const m=new google.maps.Marker({
+      position:{lat:e.lat,lng:e.lng},map:_gmap,title:e.nome,
+      icon:{path:google.maps.SymbolPath.CIRCLE,scale:13,fillColor:cor,fillOpacity:1,strokeColor:'#fff',strokeWeight:3},
+      label:{text:e.nome.split(' ')[0].substring(0,6),color:'#fff',fontSize:'8px',fontWeight:'bold'}
+    });
+    m.addListener('click',()=>abrirPressel(e));
+    _gmarkers.push(m);
+  });
+  if(_gmarkers.length){
+    const b=new google.maps.LatLngBounds();
+    _gmarkers.forEach(m=>b.extend(m.getPosition()));
+    _gmap.fitBounds(b,{top:50,right:30,bottom:30,left:30});
+    google.maps.event.addListenerOnce(_gmap,'idle',()=>{if(_gmap.getZoom()>14)_gmap.setZoom(14)});
+  }
+}
+
+function lndSelCity(nome,qtd,el){
+  document.querySelectorAll('.lnd-city').forEach(b=>b.classList.remove('sel'));
+  if(el)el.classList.add('sel');
+  _cidadeAtiva=nome;
+  const btn=document.getElementById('lnd-btn-cidade');
+  if(btn)btn.disabled=false;
+}
+
+function lndGoMap(){
+  // Mostrar tela do mapa
+  document.getElementById('lnd-s-city').style.display='none';
+  document.getElementById('lnd-s-map').style.display='block';
+
+  // Labels
+  const total=Object.values(EMP_GEO).filter(e=>e.cidade===_cidadeAtiva).length;
+  const lbl=document.getElementById('lnd-map-city-lbl');
+  const pill=document.getElementById('lnd-map-pill');
+  if(lbl) lbl.textContent=_cidadeAtiva;
+  if(pill) pill.textContent=total+' empreend.';
+
+  // Renderizar lista
+  renderLista(0);
+
+  // Mapa: se já carregado só atualiza
+  if(_gmapsReady && _gmap){
+    const c=CIDADE_CENTRO[_cidadeAtiva]||CIDADE_CENTRO['Novo Hamburgo'];
+    _gmap.setCenter({lat:c.lat,lng:c.lng});
+    _gmap.setZoom(c.zoom);
+    google.maps.event.trigger(_gmap,'resize');
+    renderPins(lndRendaTotal());
+    return;
+  }
+
+  // Primeira vez: carregar API com setTimeout para garantir reflow do DOM
+  if(!_gmapsCarregando){
+    _gmapsCarregando=true;
+    setTimeout(function(){
+      var s=document.createElement('script');
+      s.async=true;
+      s.defer=true;
+      s.src='https://maps.googleapis.com/maps/api/js?key='+GMAPS_KEY+'&callback=initGMap&loading=async';
+      s.onerror=function(){
+        var msg=document.getElementById('gmap-loading-msg');
+        if(msg){
+          msg.innerHTML='❌ Erro ao carregar o mapa.<br><small style="color:#999">Verifique a chave de API ou a conexão com internet.<br>PDF, áudio e Maps continuam funcionando normalmente.</small>';
+          msg.style.color='#C62828';
+        }
+        _gmapsCarregando=false; // permite tentar novamente
+      };
+      document.head.appendChild(s);
+    }, 100);
+  }
+}
+
+
+function lndTrocarCidade(nome, el){
+  // Atualizar todos os chips para inativo
+  ['chip-NH','chip-SL','chip-CN','chip-GV','chip-SP','chip-ES'].forEach(id=>{
+    const b=document.getElementById(id);
+    if(b) b.style.cssText='flex-shrink:0;padding:5px 14px;border-radius:20px;border:1.5px solid #ddd;background:#fff;color:#555;font-size:12px;font-weight:700;cursor:pointer;font-family:DM Sans,sans-serif;white-space:nowrap';
+  });
+  document.querySelectorAll('.city-chip-UNUSED').forEach(b=>{
+    b.style.cssText='flex-shrink:0;padding:5px 12px;border-radius:20px;border:1.5px solid #ddd;background:#fff;color:#555;font-size:12px;font-weight:700;cursor:pointer;font-family:DM Sans,sans-serif;white-space:nowrap';
+  });
+  if(el) el.style.cssText='flex-shrink:0;padding:5px 14px;border-radius:20px;border:1.5px solid #1A6B3C;background:#1A6B3C;color:#fff;font-size:12px;font-weight:700;cursor:pointer;font-family:DM Sans,sans-serif;white-space:nowrap';
+
+  // Atualizar cidade ativa
+  _cidadeAtiva = nome;
+
+  // Atualizar labels
+  const total = Object.values(EMP_GEO).filter(e=>e.cidade===nome).length;
+  const lbl  = document.getElementById('lnd-map-city-lbl');
+  const pill = document.getElementById('lnd-map-pill');
+  if(lbl)  lbl.textContent  = nome;
+  if(pill) pill.textContent = total + ' empreend.';
+
+  // Atualizar mapa
+  if(_gmapsReady && _gmap){
+    const c = CIDADE_CENTRO[nome] || CIDADE_CENTRO['Novo Hamburgo'];
+    _gmap.setCenter({lat:c.lat, lng:c.lng});
+    _gmap.setZoom(c.zoom);
+    renderPins(lndRendaTotal());
+  }
+
+  // Atualizar lista
+  renderLista(lndRendaTotal());
+}
+
+function lndGoCity(){
+  document.getElementById('lnd-s-map').style.display='none';
+  document.getElementById('lnd-s-city').style.display='block';
+}
+
+function lndFiltrarPorRenda(){
+  const r=lndRendaTotal();
+  _lndRenda=r;
+  if(_gmap){google.maps.event.trigger(_gmap,'resize');renderPins(r);}
+  renderLista(r);
+}
+
+function renderLista(renda){
+  const el=document.getElementById('lnd-emp-list');
+  if(!el)return;
+  const emps=Object.values(EMP_GEO).filter(e=>e.cidade===_cidadeAtiva);
+  const temR=renda>0;
+  const semE=emps.filter(e=>!e.entrada&&(!temR||renda>=e.renda));
+  const comE=emps.filter(e=>e.entrada||(temR&&renda<e.renda));
+  const card=e=>{
+    const ok=!temR||renda>=e.renda,sE=!e.entrada&&ok;
+    const cor=sE?'#1A6B3C':(e.entrada?'#C62828':'#9E9E9E');
+    const badge=sE?'✓ Sem entrada':(e.entrada?'⚠ Com entrada':'💬 Consultar');
+    return '<div onclick="abrirPressel(EMP_GEO[\''+e.cod+'\'])" style="background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;border-left:4px solid '+cor+';box-shadow:0 1px 4px rgba(0,0,0,.07);cursor:pointer">'+
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:5px">'+
+        '<b style="font-size:15px;color:#1a1a1a;flex:1">'+e.nome+'</b>'+
+        '<span style="font-size:11px;font-weight:700;color:'+cor+';background:'+cor+'1a;padding:3px 8px;border-radius:20px;white-space:nowrap;margin-left:8px">'+badge+'</span>'+
+      '</div>'+
+      '<div style="font-size:12px;color:#888;margin-bottom:6px">'+e.cidade+'</div>'+
+      '<div style="display:flex;gap:12px;font-size:13px;flex-wrap:wrap">'+
+        '<span style="font-weight:700;color:#1A6B3C">R$ '+(e.valor||0).toLocaleString('pt-BR')+'</span>'+
+        '<span style="color:#666">🗓 '+(e.entrega||'A definir')+'</span>'+
+        (e.unidades>0?'<span style="color:#666">🏠 '+e.unidades+' unid.</span>':'')+
+      '</div>'+
+      '<div style="display:flex;gap:8px;margin-top:10px">'+
+        '<button onclick="event.stopPropagation();window.open(\''+e.maps+'\',\'_blank\')" style="flex:1;padding:7px;background:#E8F5EE;color:#1A6B3C;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer">📍 Maps</button>'+
+        (e.pdf?'<button onclick="event.stopPropagation();window.open(\''+e.pdf+'\',\'_blank\')" style="flex:1;padding:7px;background:#E3F2FD;color:#1565C0;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer">📄 PDF</button>':'')+
+        '<button onclick="event.stopPropagation();abrirPressel(EMP_GEO[\''+e.cod+'\'])" style="flex:1;padding:7px;background:#1A6B3C;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer">Detalhes →</button>'+
+      '</div>'+
+    '</div>';
+  };
+  let out='';
+  if(temR){
+    out+='<div style="font-size:11px;font-weight:700;color:#1A6B3C;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">✓ Você consegue sem entrada ('+semE.length+')</div>';
+    out+=semE.length?semE.map(card).join(''):'<p style="color:#888;font-size:13px;padding:8px 0">Nenhum sem entrada para esta renda.</p>';
+    if(comE.length){
+      out+='<div style="font-size:11px;font-weight:700;color:#C62828;text-transform:uppercase;letter-spacing:.5px;margin:16px 0 8px">⚠ Exige entrada ou renda maior ('+comE.length+')</div>';
+      out+=comE.map(card).join('');
+    }
+  }else{
+    out+='<div style="font-size:12px;color:#888;margin-bottom:10px;background:#FFF8E1;padding:8px 12px;border-radius:8px">💡 Preencha sua renda e clique em "Ver no mapa" para descobrir quais você consegue</div>';
+    out+=emps.map(card).join('');
+  }
+  el.innerHTML=out;
+}
+
+function abrirPressel(e){
+  if(!e) return;
+  _lndEmpSel = e;
+  const renda = lndRendaTotal(), ok = !renda||renda>=e.renda, semE = !e.entrada&&ok;
+
+  const set = (id,v) => { const el=document.getElementById(id); if(el) el.textContent=v; };
+  set('lnd-ph-nome',   e.nome);
+  set('lnd-ph-cidade', e.cidade);
+  set('lnd-ph-valor',  'R$ '+(e.valor||0).toLocaleString('pt-BR'));
+  set('lnd-ph-entrega',e.entrega||'A definir');
+  set('lnd-ph-unid',   e.unidades>0 ? e.unidades+' unidades disp.' : 'Consultar');
+  set('lnd-ph-renda',  'R$ '+(e.renda||0).toLocaleString('pt-BR'));
+  set('lnd-ph-sub',    e.cidade);
+
+  // Pill status
+  const pill = document.getElementById('lnd-ph-pill');
+  if(pill){
+    if(semE)        { pill.textContent='✓ Sem entrada';  pill.style.cssText='font-size:12px;font-weight:700;padding:3px 12px;border-radius:20px;background:#E8F5EE;color:#1A6B3C'; }
+    else if(e.entrada){ pill.textContent='⚠ Com entrada'; pill.style.cssText='font-size:12px;font-weight:700;padding:3px 12px;border-radius:20px;background:#FFEBEE;color:#C62828'; }
+    else            { pill.textContent='💬 Consultar';   pill.style.cssText='font-size:12px;font-weight:700;padding:3px 12px;border-radius:20px;background:#FFF8E1;color:#E65100'; }
+  }
+
+  // Cor do hero
+  const art = document.getElementById('lnd-ph-art');
+  if(art) art.style.background = semE?'#1A6B3C':(e.entrada?'#C62828':'#E65100');
+
+  // Player de áudio
+  const audioWrap = document.getElementById('lnd-ph-audio-wrap');
+  if(audioWrap){
+    if(e.audio){
+      const fileId = (e.audio.match(/\/d\/([a-zA-Z0-9_-]+)/) || [])[1];
+      audioWrap.style.display = 'block';
+      audioWrap.innerHTML =
+        '<div style="font-size:11px;font-weight:700;color:#1A6B3C;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">🎙 Apresentação em áudio</div>'+
+        (fileId
+          ? '<iframe src="https://drive.google.com/file/d/'+fileId+'/preview" width="100%" height="80" style="border:none;border-radius:8px" allow="autoplay"></iframe>'
+          : '<a href="'+e.audio+'" target="_blank" style="display:block;text-align:center;padding:10px;background:#E8F5EE;border-radius:8px;color:#1A6B3C;font-weight:700;font-size:13px;text-decoration:none">▶ Ouvir apresentação</a>'
+        );
+    } else {
+      audioWrap.style.display = 'none';
+    }
+  }
+
+  // Botões PDF e Maps
+  const btnPdf  = document.getElementById('lnd-ps-pdf-btn');
+  const btnMaps = document.getElementById('lnd-ps-maps-btn');
+  if(btnPdf){ btnPdf.style.display=e.pdf?'inline-flex':'none'; if(e.pdf) btnPdf.onclick=()=>window.open(e.pdf,'_blank'); }
+  if(btnMaps){ btnMaps.style.display = e.maps ? 'inline-flex':'none'; if(e.maps) btnMaps.onclick = ()=>window.open(e.maps,'_blank'); }
+
+  const sb = document.getElementById('lnd-ps-site-btn');
+  if(sb) sb.href = e.maps||'#';
+
+  const ps = document.getElementById('lnd-pressel');
+  if(ps){ ps.classList.add('on'); document.body.style.overflow='hidden'; }
+}
+
+function lndOpenPresselGeo(e){abrirPressel(e);}
+function lndOpenPressel(id){const e=EMP_GEO[id];if(e)abrirPressel(e);}
+function lndSelPrimeiro(v){_lndPrimeiro=v;}
+function lndFechaPressel(ev){if(ev.target===ev.currentTarget)lndClosePressel();}
+function lndClosePressel(){const ps=document.getElementById('lnd-pressel');if(ps)ps.classList.remove('on');document.body.style.overflow='';}
+
+// Skill doc
+(function(){
+  const b64="UEsDBAoAAAAAAB1XsFwAAAAAAAAAAAAAAAAFAAAAd29yZC9QSwMECgAAAAAAHVewXAAAAAAAAAAAAAAAAAsAAAB3b3JkL19yZWxzL1BLAwQKAAAACAAdV7BcL8qivQQBAAChBAAAHAAAAHdvcmQvX3JlbHMvZG9jdW1lbnQueG1sLnJlbHOtlM1qwzAQhF9F6F7LTtM0lCi5lECuxX0ARV7/EOsHaVOat69K41QuQfSg446kmY9l0Gb3qUbyAc4PRnNaFSUloKVpBt1x+l7vH9Z0t928wSgw3PD9YD0JT7TntEe0L4x52YMSvjAWdDhpjVMCw+g6ZoU8iQ7YoixXzMUedO5JDg2n7tBUlNQXC//xNm07SHg18qxA450I5vEygg+OwnWAnP7MRfCh7H78Ime8PqsjuLDHX4KblIJ4zAnRGoPaYLyGm5SCWOaEAN38YZiUFMJT1i4AYth73IarkkJY5USQRn0fRQiTkkJ4zt0GcPMqgKtS+eu8+RprcRwhRrhKEwSb/TXbL1BLAwQKAAAACAAdV7BcAPysi0IlAACnmQIAEQAAAHdvcmQvZG9jdW1lbnQueG1s7X3dcttIku6r1NH2dEjRNH8lWWaPe0KmZFu7lqyV1DpzYqKjowiUyGoDKLgKoGTvbkRf7QPszAMcn7nocEf4qmdv9pZv0k9yMgsACUqQSP1QpoVUd5gEiCoAlX9fZlVl/vFPZ77HBkIbqYKnS41qfYmJwFGuDHpPl74/ev5oY4mZiAcu91Qgni69E2bpT9/98bTtKif2RRAx32nv9AKledeD308bq+y0scZOw8bqEoPOA9M+DZ2nS/0oCtu1mnH6wuem6ktHK6NOoqqj/Jo6OZGOqJ0q7daa9Ubdfgu1coQx8CQdHgy4ybrzL/amQhHAjydK+zyCQ92r+Vy/icNH0HvII9mVnozeQd/19awb9XQp1kE77eLR6IGwSTt5oPQja6FnuW/SZCsdHXvHmhYePIMKTF+G49e4aW/wYz/rZHDVSwx8b0yCxurtaLCl+Sl8jDuc5fHdpJHvJU9+dY+N+gwUwS5GLWZ5hMl7Zk/icxmMb3yjockNbmPteh00z3cQ9m5HnBdaxeG4N3m73naCN6O+UOav0VdK5Pyrmds9zGGfhyMJdM5m6yzlO+xvteb0uY7E2biPxrU7Was9qW1c7Kh5g47gBZuNi121rt3Veg2f6kJHM/LyuY7gqS70NCNTn++p4OXWb9ZT82JPj2/WU+tiTxs36+kCO4EieXODruRYxrjfcq/dw+Oar1zhtcbKsLHuiBnFI5O1jVRYa874fbAfOePzZP2sj/qR+ee52cPkOjBu5Pav1Usz0801bMsj3uemn+/xeuoM5DXr7p0PY4TAp6vcd/gZ2n/2NX6YkDtAGHba5ieRAJywDjgKLhVgiYQ9qn33x9rocvtPhE9lW8IVoRZG6IFYspdF9l+dNCntvVYn7mVvddr+yYFzA+49XXIAEAld8AA6/f5cBZHB7owjwSJuask97NExuQPBTbRpJM+d6m8GZnS9vWk3+bdj7KejPKWzp2hsrj9rdZLLzPvs7Np6dqZjJs/VRs93yTjtbn/P9g92drd3Dl6znd3hX4+3X00du/CZqxPejCLlZ3dE8+kJ+8r4yKOHZfhgQD37Jbn/ajaOaUcXiNFoLgw1JsZ/zf6dH/9mwfg3Zxv/wzfS85gr2KE0ESgItuMr9B6GH7RUbLeze8x+//lvLIPkfPjL8O+KHQ0/OoF0+JckUasLQ8R1+3eBiM0CIjZnIuIxOLRIFvBnGZDr/zG2pwaKveR+N9Y9xWrs4JCG73IdxIHVQQTAnq4vNkff8b2irpd+pOPT9f439B+9C6Gte8bxZuB1PqlnCgYueAYAAdjNHqnwUt3L40hlmnc1aeyJk+g610/R7gUttOz1r3ULCYzmipfXb3I8e5Pa5LDVJsf7hZYufu3BZ0d5yYA3m5lFnfH04ytO1ybuEyU3dpJ/08dwiqg+vlvkFBM9UEH+zZ/bv+zd6xeJPsv1k0SfpcUE0ac3qJ17H9N34ecTsIJ5wJAoOE9wnQ3BLtfj178wVvXJ173099HrXXpF9jqXXFAbPUttTMC8zlg0xJiS4DxiLNDWa7Np67WpavPzm6jil25sXHzp5NzUl95XOuLSFLx6bSzNJNOFMr3Waa2STC+0TG+UUaa3ffguAleiY6XuQrYfl022V9eazQ2S7YWW7dUyynZHBSbS4ApoToJ9fcGuP29tNZ6TYC+0YDfKKNib+m0sMbZ2tFsUp04Fu5Y42rVRiCUcvXBXj3gq5D2R3fSSQPdh9M4T2SO+FBwXqjTSh78Qs56MDrWaReGhBZgtaBWwXGtGlquyY2lDnS+E5h5zVRa3nkssbQ6Dlb3wCfeMWMqGruDsxEC27N+FkGe9IORZn2kgX7NdEbN9DdhTasV2/OFvA+Gx4UcW+8ykUwGnostwQZEnIlVhIMFa9GLBhI8XDf8nkI5iPJUHGbjirNqPfI9hBMyBEZMutBooL+JAppBrzjjrxsbhFcbtk4ymEwQbAA7mGIOV9kmkQdKGWvU0hwfZlUGfsw432ddjCVcv4+zESpU9VxIv/UmMb3QSB45UAdfMwNPiO8PD6Io96vLAseFeFy43TJwBNwT4DPijK0J4kuGv0Jwbxr3hRzzHTuB1hGEvlOp5ovrZ47ZFc2FXRlcnZ8IazdxUWKb2RlNhOTO8vfF8bXu7yAxfeMONiTfcWFDV03hSoPifzBaB0cKXxvA2myDJ/ZixYvm/xdu8Zo4n0SYzjguPQCSFgTv24Zg5IFyuqIBI24VlcEZb6RTsp+EHNhj+amcErVz14gBlCI/fxhykdiS+AswWKAFjNcaJDDhKVCKOqEi47S9pI85kb3y6yo5iEGOQSF8Yf6RgEtmVgKq5l2iNBRPDIkudGrobTVev5mT0utPVzdXPLn9N+3fBYt18orpRbTALviIRxaDikefW2OVxUbL+V0l/ZuLB4Cvd44F8j7YTJGyNhcmQpooBxTsUHmfgb3VBgE/kGYhoB+XXXugx5cQhZ5m4CrjZ8Bewr9ACmwm8BY/kAPsfSM7MqYycvqWbt7zS/uxCPOscaGs9HW+aA72fOdB65oifm9UsPL3WGDHCzSY7R3e7LMZy4SU79m+EqWagb2GLKRQubHM1jQuazGXSc+PqUEujOS3UsjEl0tJoXjfSgo/yuS3ffOb+vNtHEYnDicMXlMOH/9P1pKNuy+OZFSAeJx5fNB5/HgfWbZ0aNL4ObGmNyFM6hr88NkUMfxOGr9u/O2R4jwcYAyHccmMWH0+aEovPO8Zy5+zfSeOry2lcc4XADQlCGQXhGU75MT38EMokaJhOMLBvmM9DziSuDMAIoZ2UE7MuiiO0RGjpAaGldDqO0BIZiTIaiRFaytabEFwiSSilJDxX2o+9ZPv1Ggu5Mcq0WSg00LbCTrg//ORJXmHQILZLq0yFOXr40ZW4SMtRWoP0aMJNhJvKgZumMjwBJzIXD9dcdFL+x1W3w38EyqdJNJKEckrCwe5otXqbAelcQEaIm3ARa+CISroMFRe8V1hfmmj4m75y0pmgEkGlBwWVRnsSCS2RjSijjdh0fRmA5tfgN9/aZSCgRELwJQrBPpeB8BArnZ9tG8ePhGEDGTixl+yRYyccN13YqwgvEV4qBV6SSSZMDncnvESmooymgvASCUHphWCnF3OP5bxn9g3rCRNh5gJcsfQ2liGuZnJUV/Ng+Au31yoPVzlx1tnb/+epkAk/colCaP/yQ9y/3GTbloNw97Kr2JRMMrR/+QqzxFDN+sz6Jp5InBdMGYBjafc0d0HfcRvg5UlGEJW5NqPcILYVEiLdCz19K/KkjLyCZvvQdU/zsJ+8ShD7yZXSG3gjfTT6bccdvWf6mqMGMyXfnjt955tzItkv/ijdF8CW0y+PMA0S404kB2LFbusPs7Q0GW2RSliHgig0Xwqle/yXTSSdN+8SYvBw+JthnKXUqti4AUjbGlAkGv63MGgDI61mKAZA1LkL+UlXilZYdpyGbHInRkhldC7ny7Jlx+PGPP36bayib1H4km+T5E5YgUg6X5J6gfsIj4zw2HKojMSyeeAznAk3IUcKuUxfiAhzaly+qYrocod0+dqLvjWOlmH0dS/61qq8SCHagP/dLCRqN3SiArRyYxOEgZ3CpjU0VtjycjolgJpyAd48F2CzmmX/YVsCdFwf6UJ+zuf2c5rVRkIXj73KkF6yBegg2QJUtLKbnJ3LBzRN0pjmU3obC4aJlMBUoMrBdGxVtiUH0sXdVegTxdzYS02ysyrg5vMnWZoqga1L9NhkWsHGouYVvEXxoSOk6qa1IYfg7yQJMQFSJ5vkyNDP19B3uHbRpJt0vOG7NKEKhp9sFsPlyTpadpdihR0iiV4JFSoPk6axDg8U9JDAaMwwqsUgA9VEwDkT0JMOuKww6nsvkzxz4LxYmXpm080Bwn6hdnm4PB+zQ0rw7pTgM6sEd3FP8DfsZLwNhkRoviJkR1yYSHpJFkgwPiBL6POEdl8ReDsDoVE3LufSt67YrM3aF14fLli2q0kuz3RABLtDgu1nZHFA+Q0/WEuFuo677vYAiIADKgKhrTztfb/X2WQqwGvfACT0ZGBTeMsArphp7oGodStq5Tf0JVkQVDvNqNzVccQrDAs3o9QF+Co24F0Zx8Blmpp92Ui/FgDyIPGaM8GeKTu1mwC4YxCjc6mtbf0BX8QmuYL9/p//xUIVxmDCbEILwTwYcj5bNgui3N2DQXjnzHQxFTM45drYqaUKUosDQmejuGs+xkoocYFR4v7NKEZCdctpp/y0RDL9B8DP4++wZkAMJgphxvtHtgJImzXrdaLIfCmyfSa7os0C5YsKm5jt63KpcXcb9IYTgi5AD2lXQeDaboAgAq7x+HtBE3vzhujS8xAAgMWJYtNOwURHAR7g+SIYKYRYtg7WClqr5AyoOkeaBENcuNL6XKT37hMG/mssQNHB2LO/7L3e3f4BFxuBWsQiQuwvndd7h0cH3x+9Ptj8IYcJvz94xVypBYAO9M5e7W39eLhztH34F+n+QMS7R+Jt9tDb0umsSY5CNji4GXBAhmJ5JQXyduoqq44DjnTIplewJGrdHbWecw9ohTAjW9lynmJZzoMrSDa9SDjV6FpQB+EWfHQgQOQwG9KnCBzBh1KpywYVYgADCLtPPAXtQZF1Qd8g8M7wuP2hL11XBLhKZRS6PYGR8FH1pVNaPjcMw0j54OEyIIzAYMi9/ahRr/+B4Ss5uGg2UqHCWDxHQ2cBpIUkAxvOWKESXOMXK8XSjma2tGOUr2+NHYK+NddFo6WPZeCosYaV4H2b240wxnz16J71ltPShrnwO/NFYLhXYRF4Zc9fHB3+CXwsdJ9XLgbhK7Qq436mTLg84wzLuzJwnznOS9qqsj5Hu+5bzQPUAoqBdQKb5FkHKw5d25Cm+hde8TWt4nueJrMkcZqvOB2BrDjDfwQ/xT3xJ+sygRCFdqI/UYSuGv1OtJgvLf415lgZG/PfY11piasnaMznO+YHlsnTcsZeKgF94bzpqjO7oBZUst0SCILgxH6uLvkZOEYMzturcf6QLMuCW5aWtSwHo+TIJFv3sHisIJUQqjabNiItH5wYmkih87gMuDpwZAhfvxkZHprPmDOlXl2yKIW5ud0DSaj14gSVSH/JLfNLThDV5r6kBS2UuLii5cJCFqRNK78rl19WcJAodIcUyg05TvZhtn5cNMaD4QecV7J7OdL8/KzGtg08TV/o0eQGnBvPeKTbdHGx4HSviKDG54UaqxZqbObo3EnpTCI3X5E7lH7spRi9gyGfdrLiBR3ZUajOxF0z/IQaE9e2+wBFKpnpSne5Y7SvgulBHEQorfX6GRFuzoQTo2nagQDKjHe0F2BIBkZNWL8MV0ybHM3tZFhKcgz/EdnmS7bj4SfMBYr730NLEAlGrpNLiFVjnbE528kZMbbcAtDf63kCt6O6IgTqIvmvPWFENLsucMxCFmiYsrgG7hkBOesm6y02A3EGwCNLiASOmQzCOGI2IwH4b2LFlmuUkfCJWnNeAcO1ts5ZqFUP8TxovD/j8f/J004EA0lBjflTI79lB+E7PDbHohLJHOIRmKUTFcC3bZ/PMHFLOP3z4vQ1i9MvMVAkSnOee7LG3wJvMVoFfb5k0bkgU54+FGW6F7Bg0yAgNFhn/vBjpKXDzaiITrJuFr5wsE4DnmQ9gqNA2TCTOAuFlsNfAUVwOAv3lQlOt7nipDEUhLoHxyqfOiQTMBVPRJSylP6MK0vaxbdctHrvvC28zeq91mj1XsYgy52DXfLE5iybW9z0uwo0bNsWbfXVRCEyq2MxcOUPf71M1xKF5jw1hjRos4h3MRCIZjDZt1U5F5Gq5NbLjLJw6uFvZ6Blk1K9RKk576sb1/Nrs54efjiRTuajDYQ2GerAnM+YrCld3UlkmbPDPFJo7XEafGOjR8leAbaMeq6WaLfaSLf9Xa3kSzHaAAjv8RmzJRA8eVDwZHUMT64qVEiCe4eCuzt29s4vC7H6E0xgHKSZ8Qb4o4vY5Bxmubo4GNHrLpHKZYt4xqCFiTHJ8skMiTRzjqEUls6zadTGoAUnwXC5VUyYZP6bSEZaKVeQRyUTYFrwN646DXIQheBGueDGWgY3aDrgHqcDYtdWc8n27OeT1/i4rIAIMF8CvDhfuKydr/mK2yTyAeNz1ouIM28IUVRBDk0UVpFjy3bfPh6OIvxjOEFh3HkvgpImFZzE/ZmgA66et+J0ORUSm00VP25e8aNVZVtp8ZWOCk5kD/DdTZa4E5y6czjVqjbY9jmXdNMGEJIkxPk0+rWDQzZoVIvTBKZlMOEjvV/XK6ol+6Q1qiXb9WYsJos7yMf0s42vTMhTcP0UHilocXUZ2YIGEsjoipfXb3I8e5Pa5LDVJsf7hZYufu3BZ0d5yYCvZiVVJ86C0ik8fcnVzWudvqSTxsjRyj3r7BXnV0tbiXuswWx3VIT4lko0Lep8HmHcotDwVoFKrJ1eo8T2WB6Ju4m7F4u7cfHsrfmbtDfx94Ly99Wzltdj8yaxObH5YrL5M5tinDicOPyhcvgx7islpEIM/lAZPMmH5Q8/BUUJfK/H5o11YnNi84Vk8+0k2cPlLF4bxQ0pejiV3VPyELtfi92zO16vhnjd/t2hKDQosEiMX0bGPxCmyrbiricDQvQkAmUUgWc2fzoFbIj7y8j9HR7ExRlziP2J/R88+x98xZrN+hvCPsT+JWX/1Wq9sCIxhTln4//L6wsS/y88/+8VL46m+CfZgVLJQZPin8T4ZWR8G/88liK4fQCIVD9JwBcoART+JO4vL/dT+JPYv8Tsj+HPjTUKfxL7l5X91yn8SeHPsvI/hT/JDpAcLH3XovAnMX4ZGX9XYanBjpamML8jOQEkAw9eBigAStxfXu4/UIE7/EdQmNmVBIAE4OELwFes+ZhCoMT+pWV/CoFSCLS0/E8hULIDJAdL361SCJQYv4yMv688rgurPxH+J/Z/8OzfUYEjDUV/iP1Lyf77ww8RPBUWYCAZIBkopQwcfMVaDYqAEvuXlv0fUwSUIqBl5X+KgJIdIDlY+m6NIqDE+GVk/GPRo93vxPul5H0KfxL7l5j9D6RizzQPHCpYRBJQTgn4irValACU2L+07P+4ukbBz9vw//b2xvYG8f8Xyf+H0qfYJ5mBsovBOsU+ifHLyPj7IrqDctSk9Yn5v0Dmp+AnsX+J2Z/WfpIMlF0GaO0nsX+52Z92v9Paz9LyP639JDtAcrD03WOKfxLjl5HxOzKKhv+XHcX6qokwcgJIBh6uDBxzT8jAUTqkKBBJQBklYB+0Px+IO5gJIwEgAfgCBQDDoBu0CpTYv7Tsv0FhUFoFWlb+p1WgZAZIDL7boCgoMX4ZGf9YGqkCdvg25lqQE0BCUEYh2H3xnMI/xPplZP2dwI0NrgX1SAJIAsooAVQInti/3OxP60BpHWhp+X+mdaD40fXOjxr2BayDw3ESCeAbkAA46IoTpYU9ujiQlzxFwRNM3it85uqp4tHYXH/WGvNt035LbpUNRtbPbPx74Q03Jt5wo+gN58AqGXNcZIf0jc+zw5MCdngymzoUPc2ZK5gDb2hYoJjPQ95mEwSa25tOvFvL/t3hux0LUF/sKftfoiqCSHOXs6+5H35r/2FaBC7veFJgXeyve9G3T5mo2pNs2VF+CMNihM/SlitVBt35wusr6PFtzL23sdBMxZFWzOFGVdnR663Xh0wZJqCxgI6kD43hGAZUCwf6MvYX9vvPf2NBHDicKSf2Iq6rU8XhXkXvMHrniWysXwruwp2bCRUycZpigyYFczUnl6vn5fL8i6EKz71Zc/Wzy1zT/p3ny+b6Rb5Mzk3ly1a1yZ5zecYN2+3sHrNj2UMmNGzZFQY4ttms1VdrzXpzfaWQWKlqho/0Nl2vCKE8aY0QStebEaLwOFJjsk0HKAXXT2GNghZXg5OCBhKo54qX129yPHuT2uSw1SbH+4WWLn7twWdHeexcRGDidKt+ndPNxkiYc/eZfUKyxGGJsdYhXHoXii/1c+8Oe1qld1vHayw3xODE4IvF4AcWPp5wX3qSa+J04vSHyuk7/vC3gfCYP/xwJv1b5xRuljeaRqy+4Kx+GHfN8JMrFRMmKnLVb756sMRgnSZR7pbt7zxQ3CD4QsxdxhmSzWj4keE2oSpo55o//PXWFcNJEkgSvkRJwKUij9fuYra8xPieZsu/bAlYmyIABPvJHjwg2N8ksEPMXVJVbxE/+/3nvyL8t2qf4D9JRJklguA/wf+SS8ATgv9kD0oD/1sEdoi5S6rqLdTJ4P+T6jrBf5KIckvEar1O8J/gf4klYEqyPEL/ZA4eEPpfJaxDzF1STW8Bf4b+Gy2K/pNIlF0k1gn+31YCmvgfScAXKQG///y3qcgfPz5vpoyb3GthaFac86FZv0izEbtOWbzrSN/ms5g04kzFTKZblnjuklTDsd//878YjBecVizUqqc5XIKb86sME6YwT5qIa0yPYeCb8DmlbGDlStnQYh0VmEjHEbCJYR3uwjNiZpAigHhKORoWNEdDc7U460Lx6dW12yVjaJY3SR5ta1zwbY05dXZrgE9sTmy+oGx+KNxb53nPzADxN/H3wvG3jK7g7xvMT5VYmVO8csHnp55xT74nuEIcXsp45CFGol4JFSrPVbWDQ4I1JAdllIOutQLO2H+tOsqvdq/It0YwiITjAcGgjgocaQgHEYuXUv/v8nj4ocL2XhIGIhkoqQzk0I+TWAMCQSQdn1067hEEHXNPyMBROiQcRFxeRhtwIBV7pjnIAIEhEoQSC4IHMsCTYkuDkVUgPEQC8tkF5B7x0B0U9Sb2Jvb+EvX/M1T97IUKhr9wbyAMQSEShZKKgt87SeCP0ty9xtQYfnzmiq+0h2HeexhW2bYNGsZ2o4thm1rzdwa3wmwBsxRvZJhKomz3ztWlcxuLWjt3PMS5AW3ONKCv9rZ+3N7dZ4Lhv8uuGNgarzqr8wr86WgVyPc4uMWlPK9d8njT/mUsvpFj8fXzLJ5X6Wv4X5FKv8PdYx0VawlvvydOM9qdOzWm4LkfUjrmz16k3yX1gW+uK/9NuhUWKF9UWC6cXmFdLrVWFSYC+B06VLqSVAuuZNWAKyA+2jcVxrWAgzjAnjz+XsCVZxX27j+mEpt27eUp8dowcOBDUElnIE3vmMGVTnAoh78M/1sYFgrtwNDHXI5KVLPl+u8//7VRr69U2eukdUYdNvzIukoBkwfwG+g3Bc14ousymV32eIDaayWTXjCYEfeYkxSEXmGJNANpmDjjkY0uCCzu7Avjw8fOloGWljmEmb4ZkDTnBc15uHO0XQTTSSl+VqVoNSEbEYg9Zf/GGm329dtYRd/2oyg07VqtWq0mJyqsecVv8JX9x7ekC6+lC78/eMVcqUVkNyNP1pJPNiCDIgIllzNZSUV51Jnpzz0RDD9q6agq2wI9ZtVYnNSyf8dCDi0c1JM7W8zeF1UbKLtUN16hzRIQrkeuWch7Inupayi+xiVi1pgkfKu5oJqvVaD5WrNpvtUqOxA9u4NYDz9F0uEWf+/4oSeQxBws3t+LymmSs3SvztJqtcF2EWYAcfb18KMrr+0fvZIm2gdZA2qH/eRBgthPrpTewBvFAEa/7bijp0wfctTgAg1WJ0hwTxSYxfQ8KTA9T2Ya80NQPgfbLDZcM+662wOQBxxEEYD6SrSWJ9/GAjEgYMKUKonyiwOHMxXABc4bJgNPBlalyQDavjzafUW0my/tXqM9irhEUrkpQt/aPt62pkcNhD7xFPQojezCKCPJHNBNox/60nVFgPh6RGI0ZydAVqkC7hP55ku+TMWh8IHXo3lg4O38tv3m8UgsP1qr/6HCHoHD9YcVSz/FIgU+l02YYhuzE7BmWXYVdN8QsID6xAUKQApBRJwzEd8/koErznDwq17gPuqewsi1mT/8FEhfsUbd0g2cnz7KGYhfqCRAP/1IoKY17UCB0rR6FnDnwOJNpy96qI0Vw77ADZ8LmKeQ8cKioCbb4wPgAQtL2askaGLTJe0nAZNOEjAh2Z6vbIM8v1CbAfekEcsYtLInOkqDo6g0nPF5IMPYA+2t2Nbr3dSFTMJWKPbGxqajI3AkVRwRueYMZcXbePgrgBfQpV0tezwa/gb3brMT4fRBoeKVRnhWkHgkB3jKytOjNABpf/EVppjSDCBwCArb0tr+0I2l5x5KH+j+TXKwpRyzPMMcA5H1dmTNAsRsIADxuJylceQ2+9FOERwpVIqC/XjC5RnfY+NJoVCheOK0G0cjG0mN4OhHkOMDbAgwKRI2FjAmLpFz3k4LoAO0a0nAMjVl3yRHLOCIcLsgf8OPoFQBRbnSEewvjR+QSuCk6HeHwhMO6N9Nz1v+mofKfFsNzWnybSXnmFqXdqJFweXwOwvB1ObvVf+BLT+LjcP1dGYg5PWgkFdrrNgtJ30feoq7drJeOXGy2pUUxHwVRAdupJlIQrOguRFYDcCmO1qAT7ydnM/JOf42CjlZF0sGYRwxGy0Hx0sA+YJIXze+S3S7Lt1wdkNGYHlxoqQvnDeYwLUNoHhQdZXzyP70zejQ6b/JHXm8C8gMcRXor+Cf4m4UPPozHFtS/hNS8dGfiYDztswXBWcgLI7CMATgJVdhVMJNVWG1q9x3bDlL4avV6UoSyRADGVm8rbogrclkCwI1oeX7G821EClvCrI2A3EGpHClsZQBAldtuB6cGNSbFyL+Y7WaSCSqUxiXpwk8S/4l4s2XeJsKZA4QKwbhQfT021gOVJv5XAMkTTQreELaFZWRs4oLqr75l2eVjOwDCcROqLUdAKFdlS0P4FFsM7lo1sXVOSiaNvc2uMbTpZLQ7oNCu6uspw4xzIFSvxNIR1rWSMKOoNHtb0XliUjc71DcExosByvJ3J3T5z5K5zjaJPLRJvBYeQC0CZ4+fUqkmTNpdkApsh6MGAafMFSgkrDgajZJKhjO/iA2svEpoIvDfRn07RxctjIyW/ZYSRq3KlgYAe6EnduIsaKg05wJmZOm2PAsUPjv/95EgKPYCfe8LgezOoY/4JhItI3wUO/FDM4jmcYHZRrX2OFoI0FqD0W6dYNkdb6yOrnDY7wkfHId+HKDcbaB8eJBo1onBXoPREnWJrvjta2c4brZaUtbiTRzdxfBAKTeYqAG59cvt3M+HwhPi3kxQBphsklSBQ/qX72cILEotAT55kuQ16psV7nCs3akAyPPcd80WfrPbenXqg12hJEuGwmxsbBLZniouNRiFpeC8U4HfJbiUq3W7YpLje9WuhQFVJVkwauSJNqrQHnVTikfDXH4A+DwY9z6e1sGb7VKm2WGGHzBGfx1F79cOkee8nnt9NpJ9EqMWyi10hecWukVuLxMC0d0pUvQhoRgUTT/3ecV/oo11ir1OqEb4vEyKvpNZecQkuVMdockbtZJcm+YSPhXFN4hOERSUhIpOZZGRhwAkZ3PcakaFcnBQ0ZEa3VCRMTjJdX1HRWcSO3jwooQJ47Tvch3W1yBgBAJx5coHJuhVmmcFNeAdXA9J4GhG8vC9sbzte1tkoVFBkNNQkOk8Eur8JPFDczHbNTQTiqj0ox2CUpiA9ygStiIRKX0orLjq6705PCDTX7kXLHYlOARicODgEfgKxvlSfcOQqIEkIjNv0Stvw99d/b2/7mSZPHFjYtZxAg3qeJ2xph7UwESflBNqge+56GZ5cO/xWYU2qc1eW4GG5VKI4+j4T8C5as2C3mP56QzyRy6vC/PcIt4V3mYexJOGu7RDsd57/UvRs225EcKLaxSRR1rPU8ZOF4sWaQwvaRN7pzQFxNKcibexjKkDL3zznOE+xmTtNkmKWCVz8dg2liAxcMlhKFysUKLzvZACp/5Kk0w58oToe31RK45b1VlvCBun6T6TJOfA5l8LuEZBrjWn4lxgEecCEzam+jIy+M9CwZcSrzndb3Kts9CHpgsndClC7kIAN4rAFyvNtjmaMv4Hm4Z357YMk56cM6VPzjm/mm0cxv3VfcnBHvjtAk29d4YXCSVGpcT0IEJoLDkZVaXkcDhvRCsmScYpr5IqZUkxrC1dZIUJWxniyhyHxRpFYiQdIe/BpF0rDBR/pG5U+JYaIlViHTbJuYx4PkILMIgTVrBF+lw8JVd1C2TEr9JXrS0XGyFndXe2ZOC1QHwNQonuRcM1hEcuUs40pyEI+AXoL9N3vP9wxAQYxcdMyMSH83WtHJkJJOoRprJkAhzT3BDCx/L9bEud3siTegL2rSrwVtOK2YYwcAtxpLZExCeYhn3BUAcbesVTI6+RYOOwnm2ALc1WRuHaVvR2ULITuS5D/KsTuDDMI07pfm1Iww2OdbSJLUT88Xo2bJN1tog12re0yKWAIaFYFvETygrbXZo694JFSrPVbWDQ0CFHR4obuD7YmHDFLZdtTrgcvCXTexeCv42zpE7ZZrxLLeDrKrvnws27N8FLrj57PWuiNm+BuUJHgLb8Ye/DbBQ289/Y4dvpOex3c7usU30OZUin39sNu3fhbEpwMeN2fBxGjcFbWVEMFDeQKK2wqybNnT3kvvdWPesnOCINevN9cJhMqDykhudKAVDcyDsvIeDuitdcCFOeOxFS0y3pft0Se+4j1M/p3eIb4IrMRpP6ut2FPD5N1ob+F1p1JnwzKBCNZdR1miX25yRKsR2Lcv6doXH+DBxnMbHuGxjfNQHZwvl4HHd3iZ57NFhL47sYT273V7sH8F72CNXOZjdDbuUgdiXkdO3KzrTEc/GooaP4L6zX7K6Jt/9f1BLAwQKAAAACAAdV7BcbefOJGoDAADXFQAADwAAAHdvcmQvc3R5bGVzLnhtbOVYbVPiMBD+K51+19JSEBnRQZTRGefO8XTuc0hTyNgmvSQVuV9/SZuW0hdBqS/j8QWymz7ZZ59ds/Xk7DkMjCfEOKZkZNqHHdNABFIPk/nIfLifHgxMgwtAPBBQgkbmCnHz7PRkOeRiFSBuhHB4PSeUgVkgvUvbNZZ2zzQkKuHDEI7MhRDR0LI4XKAQ8EMaISKdPmUhEHLJ5lYI2GMcHUAaRkDgGQ6wWFlOp9PPYNguKNT3MUQXFMYhIiJ53mIokIiU8AWOeIa23AVtSZkXMQoR5zITYZDihQCTHMZ2K0Ahhoxy6otDSUZHlEDJx+1O8isM1gC91wE4GYBKv0fhBfJBHAiuluyW6aVeJV9TSgQ3lkPAIcYjc8wwkMcvh5AXFghwMeYYFEyLMeH5fitR+680P4FgZDqdzDLhmzZLH2yVw4nyVbqrFHtSSRJKrCJZQhFgYM5AtFCBJK5rb2TeYxGghDgBIcrOTa1JODPAkfeTZJ4fSksdO0HPos7+Z5oIbhUytqbZ61dpprYCzSS8XSlcIaC6yq6w0A7DbpMJpAFluT6XR+55r6xk16lSTG17UnQaKTofTNGpUdFpQ8VuI8Xuu1G0p+7F0aBC0a2h6LZA0W2k6LZJEScLPOHWC5ruSaXXSKX3AQW5Z/D9xuD7H1Bqbw3+l2CUzCuha3OLcc9SrKR+3hrsDebiNveUY1ZeY+3eFvs6xuYw4ELCQYHYpuDSxwJMHquK55660/Vlmoeorv10Y4xvGaZMDlTZ3uNj7SEL7KHfC0QeJFZjIXR6/e5EX0xxZlQjUXrvbk94PdMppYJQge6Qj5icN6tXu693GCzf0hZ1jkJ8hT0PkS2ZkGOxGAd4np/GYykDhwxHYp/eyNjfyypvJi6Ud1uxqZrI7EXYiUz7/nmI9FQUAaj+3shB0pdKyqpQdOTRSF01+eIuVq8AIBZUJ0c/Xpmtdhoh31RPOfVyVrMNhtphrLOzczk1Jbq1YnvP9FwS7+VuQ+mG79hsmnttr2W0X91qBdD/rNPKzMsp1f5W+qwo3ddqs099w2uqFbufFMgM+ZQh9SqnCdJYqKK5eQryW722bFr8d0FxKCuPluP+eXfybd5FG8VwNsRQzdsghv2JYjjJ59u8NTeJMdjQwh40auF8ucZwahrDaWiM7Bc//QdQSwMECgAAAAAAHVewXAAAAAAAAAAAAAAAAAkAAABkb2NQcm9wcy9QSwMECgAAAAgAHVewXEEYSb83AQAAgwIAABEAAABkb2NQcm9wcy9jb3JlLnhtbKWSXWvCMBSG/0rJfZtGZ5mhjbANryYMpmzsLiRHDWs+SDKr/35t1arMu10m75OH95y2nO11nezAB2VNhUiWowSMsFKZTYVWy3n6iJIQuZG8tgYqdICAZqwUjgrr4c1bBz4qCEnrMYEKV6FtjI5iHMQWNA9ZS5g2XFuveWyPfoMdF998A3iU5wXWELnkkeNOmLrBiE5KKQal+/F1L5ACQw0aTAyYZARf2Aheh7sP+uSK1CoeHNxFz+FA74MawKZpsmbco21/gj8Xr+/9qKky3aYEIFZKQYUHHq1nK5MarkGW+OqyW2DNQ1y0m14rkE+HK+5v1uEedqr7Soz0xHAsT0Mf3SCTtiw9jnZOPsbPL8s5YqN8VKT5JCXFkuR0UtDJNCumD19dtRvHRapPJf5lPUtY3/z2x2G/UEsDBAoAAAAIAB1XsFwdWXEMhwIAACAOAAASAAAAd29yZC9udW1iZXJpbmcueG1s1VfLjtMwFP2VyPupkzR9KJrMCBgNKuIlUT7ATdzWql+ynWS6Y8+CHWwRn8aXYKdN+hgY2pRKZeXa995zjq99r5vr2wdGvQIrTQRPQNDxgYd5KjLCZwn4OL6/GgJPG8QzRAXHCVhiDW5vrsuY52yClXXzWBqPZlwoNKHWoQwirwx6XimDCHgWneu4lGkC5sbIGEKdzjFDusNIqoQWU9NJBYNiOiUphqVQGQz9wK9+SSVSrLXleIF4gXQNxx6jCYm5NU6FYsjYqZpBhtQil1cWXSJDJoQSs7TYfr+GEQnIFY/XEFeNIBcSrwSthzpCHcK7CrkTac4wNxUjVJhaDYLrOZGbbbRFs8Z5DVI8tYmC0c0RBNFpZ3CnUGmHDeAh8rNVEKMr5U8jBv4BJ+IgmohDJOxy1koYInxD3Co1W8kNescBhPsAcnba4bxUIpcbNHIa2ogvGixX9EdgrQ95e2v6NDEf5khi4FoOmmijUGre5szbmY0y27qAazuxwrZbKbe46k7Ppgar5wqjRQL8CoXl1JDXuMB0vJTYAhWIWoXLiSLZG2ejzgag86UFtQ7EDi66IjC2DG0tF9hROp+Kr4YJVnG2Od6zZnGSU4pNgzjGD43p57cvzfqrtF6leLp2l++VGwjPrM0tJ2AQOiXxHPFZ1aS7fd/5wrUzrLD2xQfnEf/5WPFBFLVQH55F/dfvx6oPg34L9d0LuTjhcNhCfXQhN8eKbaG+dyE3J+q2qdr+hdycnt+mageXon7QpmqHF6K+Hx1WtXDnRfzrcxn+n8/lpx9nei4fp49XaeP1v4u9jI6yvT1YlHf2O8pmBW/loNnxlm0TBXfCqjn/DXn4Z/Lw35PDrW+7m19QSwMECgAAAAAAHVewXAAAAAAAAAAAAAAAAAYAAABfcmVscy9QSwMECgAAAAgAHVewXB+jkpbmAAAAzgIAAAsAAABfcmVscy8ucmVsc62Sz0oDMRCHXyXMvTvbVkSkaS9S6E2kPkBIZneDzR8mU61vbyiKVuraQ4+Z/ObLN0MWq0PYqVfi4lPUMG1aUBRtcj72Gp6368kdrJaLJ9oZqYky+FxUbYlFwyCS7xGLHSiY0qRMsd50iYOReuQes7Evpiecte0t8k8GnDLVxmngjZuC2r5nuoSdus5bekh2HyjKmSd+JSrZcE+i4S2xQ/dZbioW8LzN7HKbvyfFQGKcEYM2MU0y124WT+VbqLo81nI5JsaE5tdcDx2EoiM3rmRyHjO6uaaR3RdJ4Z8VHTNfSnjyMZcfUEsDBAoAAAAIAB1XsFzSd/y3bQAAAHsAAAAbAAAAd29yZC9fcmVscy9mb290ZXIxLnhtbC5yZWxzTYxBDgIhDEWvQrp3ii6MMcPMbg5g9AANViAOhVBiPL4sXf689/68fvNuPtw0FXFwnCwYFl+eSYKDx307XGBd5hvv1IehMVU1IxF1EHuvV0T1kTPpVCrLIK/SMvUxW8BK/k2B8WTtGdv/B+DyA1BLAwQKAAAACAAdV7Bc2Kop2+EBAADBBQAAEAAAAHdvcmQvZm9vdGVyMS54bWyllEtu2zAQhq9CcG9TCtogECwHhoMUWbgwkLZ7hqYk1uIDM5TUFl30EL1Az9Aj5CY9SamnnRYInFgLPoacb37OQLO4/qJLUktAZU1K43lEiTTC7pTJU/rxw+3sil4vF02SeSDhqsGkcSKlhfcuYQxFITXHuVYCLNrMz4XVzGaZEpI1FnbsIoqjbuXACokYuGtuao50wOn/adZJEw4zC5r7sIWcaQ77ys0C3XGvHlSp/NfAji5HjE1pBSYZELNJUOuS9IKGafSAU+L2LjdWVFoa30VkIMugwRoslDs847W0cFiMkPq5R9S6pFMJ4jfn1eAGeBOmA/AU+bveSZe98ueJcXRCRVrE5HGKhKcxRyWaK3MI/KrUHCU3fvsywMW/AJefV5x3YCt3oKnzaHdmP7GMfBFrKPLx0/A8MfcFd5K2DcV1wxba6bMgTVLzMqUi/BcSKFsu2HTaD8P61hqP4TZHoUJiVqB4UNckAo82kqNfoeJHpmJlcLrPWpSwpYUx7lX39Qf4bbTGl6NljU9tbFLk29Qk6LgIuXUgUUIdXriRFdmC0lKBJXf68XctS/Lnx09yv1dlSTbrzSdSh3ZLyHdC1tZkahf6bhDXGbaPv/I5aaP4PlaXrPx9pYfMdGPoycu/UEsDBAoAAAAIAB1XsFzAsnObowEAALgIAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbLVWy07DMBD8lShX1LhwQAi15cDjCBzgA1x7kxpir2VvCvw96/QhBZpSoLllPTM7E+9GyuTq3dbZEkI06Kb5aTHOM3AKtXHVNH9+uhtd5FezydOHh5gx1cVpviDyl0JEtQArY4EeHCMlBiuJy1AJL9WrrECcjcfnQqEjcDSi1COfTW6glE1N2fXqPLWe5sYmvndVnt2+8/EqTqrFXsWLh66kPfi15ifJ3PqOItX7FZUpO4pU71fEZXXC99hR8VmvSnpfGyWJiWLp9Jc5jNYzKALULScujI/fDBiNBzl8Fab6j8mwLI0CjaqxLClwXjaR2aDvuEnHBDVRe20PvKHBaPiPzxsG7QMqiJGX29bFFrHSuNXNPMpA99Jyb5HoYktZv+4gOSJ91BB3B1hh/7LfLILCACM29hDI7PDjgI+MRpGIx3xh1URCe5h1Sz2mOaRt0qAPsufWg07aNXYOgZ93D3sLDxqiRCSH1LdxW3jQEDyTPRk26LCfHRDxU9+Ht0YHjaDQJqAnwgYdeBu4kZzX0LcNa3jwlYTQv48QTjf+ov0VmX0CUEsDBAoAAAAIAB1XsFxYedsikgAAAOQAAAATAAAAZG9jUHJvcHMvY3VzdG9tLnhtbJ3OQQrCMBCF4auU2dtUFyKlaTfi2kV1H9JpG2hmQiYt9vZGBA/g8vHDx2u6l1+KDaM4Jg3HsoICyfLgaNLw6G+HCxSSDA1mYUINOwp0bXOPHDAmh1JkgETDnFKolRI7ozdS5ky5jBy9SXnGSfE4OotXtqtHSupUVWdlV0nsD+HHwdert/QvObD9vJNnv4fsqfYNUEsDBAoAAAAIAB1XsFzi/J3akwAAAOYAAAAQAAAAZG9jUHJvcHMvYXBwLnhtbJ3OQQrCMBCF4auE7G2qC5HStBtx7aK6D8m0DTQzIRNLe3sjggdw+fjh47X9FhaxQmJPqOWxqqUAtOQ8Tlo+htvhIgVng84shKDlDiz7rr0nipCyBxYFQNZyzjk2SrGdIRiuSsZSRkrB5DLTpGgcvYUr2VcAzOpU12cFWwZ04A7xB8qv2Kz5X9SR/fzj57DH4qnuDVBLAwQKAAAACAAdV7BcnInJkc4BAACtBgAAEgAAAHdvcmQvZm9vdG5vdGVzLnhtbNWUzU7jMBDHXyXyvXVSAVpFTTmAQNwQ3X0A4ziNhe2xbCehb7+TxE26LKoKPXGJv2Z+85+Z2Ovbd62SVjgvwRQkW6YkEYZDKc2uIH9+Pyx+kcQHZkqmwIiC7IUnt5t1l1cAwUAQPkGC8XlneUHqEGxOqee10MwvteQOPFRhyUFTqCrJBe3AlXSVZukwsw648B7D3THTMk8iTv9PAysMHlbgNAu4dDuqmXtr7ALplgX5KpUMe2SnNwcMFKRxJo+IxSSod8lHQXE4eLhz4o4u98AbLUwYIlInFGoA42tp5zS+S8PD+gBpTyXRakWmFmRXl/Xg3rEOhxl4jvxydNJqVH6amKVndKRHTB7nSPg35kGJZtLMgb9VmqPiZtdfA6w+AuzusuY8OmjsTJOX0Z7M28TqL/YXWLHJx6n5y8Rsa2bxBmqeP+0MOPaqUBG2LMGqJ/1vTY6fnKTLw96ihReWORbAEdySZUEW2WBoh8+z6wdvGccIaMCqIPB2p72xkn3Oq6tp8dL0IVkTgNDNmk7u4yfOt2Gv+ugtUwV5iGpeRCUcvpkiOkbjaj6O+xNukj0d0EEznb0+TZeDCdI0wyuz/Zh6+hMy/zSDU1U4WvjNX1BLAwQKAAAACAAdV7Bc0nf8t20AAAB7AAAAHQAAAHdvcmQvX3JlbHMvZm9vdG5vdGVzLnhtbC5yZWxzTYxBDgIhDEWvQrp3ii6MMcPMbg5g9AANViAOhVBiPL4sXf689/68fvNuPtw0FXFwnCwYFl+eSYKDx307XGBd5hvv1IehMVU1IxF1EHuvV0T1kTPpVCrLIK/SMvUxW8BK/k2B8WTtGdv/B+DyA1BLAwQKAAAACAAdV7BcP0qOjcEBAACSBgAAEQAAAHdvcmQvZW5kbm90ZXMueG1szZTbbuMgEIZfxeI+wY661cqK04seVr2rmt0HoBjHqMAgwPbm7Xd8CM62VZQ2N70xp5lv/pkxrG/+apW0wnkJpiDZMiWJMBxKaXYF+fP7YfGT3GzWXS5MaSAIn6C98XlneUHqEGxOqee10MwvteQOPFRhyUFTqCrJBe3AlXSVZukwsw648B7ht8y0zJMJp9/TwAqDhxU4zQIu3Y5q5l4bu0C6ZUG+SCXDHtnp9QEDBWmcySfEIgrqXfJR0DQcPNw5cUeXO+CNFiYMEakTCjWA8bW0cxpfpeFhfYC0p5JotSKxBdnVZT24c6zDYQaeI78cnbQalZ8mZukZHekR0eMcCf/HPCjRTJo58JdKc1Tc7MfnAKu3ALu7rDm/HDR2psnLaI/mNbKM+BRravJxav4yMduaWbyBmuePOwOOvShUhC1LsOpJ/1uToxcn6fKwt2jghWWOBXAEt2RZkEU22Nnh8+T6wVvGMQAasCoIvNxpb6xkn/LqKi6emz4iawIQulnT6D5+pvk27FUfvWWqIPejmGdRCYfvo5j8JlsRT6ftCIui4wEdFNPo9FGqHEyQphkemO3btNPvn/WH+k9UYJ77zT9QSwMECgAAAAgAHVewXNJ3/LdtAAAAewAAABwAAAB3b3JkL19yZWxzL2VuZG5vdGVzLnhtbC5yZWxzTYxBDgIhDEWvQrp3ii6MMcPMbg5g9AANViAOhVBiPL4sXf689/68fvNuPtw0FXFwnCwYFl+eSYKDx307XGBd5hvv1IehMVU1IxF1EHuvV0T1kTPpVCrLIK/SMvUxW8BK/k2B8WTtGdv/B+DyA1BLAwQKAAAACAAdV7BcTZ/KyqEBAABzBQAAEQAAAHdvcmQvc2V0dGluZ3MueG1spZTdbtswDIVfxdB9IrtYi8GoW3Qr1vVi2EW3B2Al2RYiUYIk28vbj47juD9AkTRXkkHxO0ekxevbf9ZkvQpRO6xYsc5ZplA4qbGp2N8/P1ZfWRYToATjUFVsqyK7vbkeyqhSokMxIwDGcvCiYm1KvuQ8ilZZiGurRXDR1WktnOWurrVQfHBB8ou8yHc7H5xQMRLoO2APke1x9j3NeYUUrF2wkOgzNNxC2HR+RXQPST9ro9OW2PnVjHEV6wKWe8TqYGhMKSdD+2XOCMfoTin3TnRWYdop8qAMeXAYW+2Xa3yWRsF2hvQfXaK3hh1aUHw5rwf3AQZaFuAx9uWUZM3k/GNikR/RkRFxyDjGwmvN2YkFjYvwp0rzorjF5WmAi7cA35zXnIfgOr/Q9Hm0R9wcWOO7PoG1b/LLq8XzzDy14OkFWlE+NugCPBtyRC3LqOrZ+FuzceJIHb2B7TcQm4ZqgXKXxseQ6hXeofwt5U8FkqZZNpQ9mIrVYKJiuzPTlFh2T9MAm08Wl4y2CJakXw2UX06qMdSFE0o+SvJFky/z8uY/UEsDBAoAAAAIAB1XsFyLhjnExQEAAMYIAAARAAAAd29yZC9jb21tZW50cy54bWyl1N1y4iAYBuBbcThXklhTN9O0J53t9HjbC6CAwjT8DKDRu19SJUmXnU6CR+ok35OX18DD00k0iyM1litZg3yVgQWVWBEu9zV4f/u93IKFdUgS1ChJa3CmFjw9PrQVVkJQ6ezCA9JW+FQD5pyuILSYUYHsSnBslFU7t/L3QrXbcUwhMaj1Niyy/A5ihoyjJ9Ab+WxkA3/BbQwVCVCewSKPqfVsqoRdqgi6S4J8qkjapEn/WVyZJhWxdJ8mrWNpmyZFr5PAEaQ0lf7iThmBnP9p9lAg83nQSw9r5PgHb7g7ezMrA4O4/ExI5Kd6QazJbOEeCkVosyZBUTU4GFld55f9fBe9usxfP8KEmbL+y8izwoduO3+tHBra+C6UtIxr29eZqvmLLCDHnxZxFE24r9X5xO3SKkO6vrKvb9ooTK31HT5fqhzAKfGv/YvmkvxnMc8m/CMd0U9MifD9mSGJ8G/h8OCkakbl5hMPkAAUEVBiOvHAD8b2akA87NDO4RO3RnDK3uFk5KSFGQGWOMJmKUXoFXazyCGGLBuLdF6oTc+dxagjvb9tI7wYddCDxm/TXodjrZXzFpiV/7au7W1h/jCkKYCPfwFQSwMECgAAAAgAHVewXNJ3/LdtAAAAewAAABwAAAB3b3JkL19yZWxzL2NvbW1lbnRzLnhtbC5yZWxzTYxBDgIhDEWvQrp3ii6MMcPMbg5g9AANViAOhVBiPL4sXf689/68fvNuPtw0FXFwnCwYFl+eSYKDx307XGBd5hvv1IehMVU1IxF1EHuvV0T1kTPpVCrLIK/SMvUxW8BK/k2B8WTtGdv/B+DyA1BLAwQKAAAACAAdV7BcY+1e1h0BAABDAwAAEgAAAHdvcmQvZm9udFRhYmxlLnhtbJ3R3W7CIBQH8Fch3Cu1mY1prN4sS3a/PQACtUQOp+Hg1LcfrbZr4o3dFRDy/+V8bPdXcOzHBLLoK75aZpwZr1Bbf6z499fHYsMZRem1dOhNxW+G+H63vZQ1+kgspT2VoCrexNiWQpBqDEhaYmt8+qwxgIzpGY4CZDid24VCaGW0B+tsvIk8ywr+YMIrCta1VeYd1RmMj31eBOOSiJ4a29KgXV7RLhh0G1AZotQxuLsH0vqRWb09QWBVQMI6LlMzj4p6KsVXWX8D9wes5wH5E1Aoc51nbB6GSMmpY/U8pxgdqyfO/4qZAKSjbmYp+TBX0WVllI2kZiqaeUWtR+4G3YxAlZ9Hj0EeXJLS1llaHOthdp9cd7D7MtjQAhe7X1BLAwQKAAAACAAdV7Bc0nf8t20AAAB7AAAAHQAAAHdvcmQvX3JlbHMvZm9udFRhYmxlLnhtbC5yZWxzTYxBDgIhDEWvQrp3ii6MMcPMbg5g9AANViAOhVBiPL4sXf689/68fvNuPtw0FXFwnCwYFl+eSYKDx307XGBd5hvv1IehMVU1IxF1EHuvV0T1kTPpVCrLIK/SMvUxW8BK/k2B8WTtGdv/B+DyA1BLAQIUAAoAAAAAAB1XsFwAAAAAAAAAAAAAAAAFAAAAAAAAAAAAEAAAAAAAAAB3b3JkL1BLAQIUAAoAAAAAAB1XsFwAAAAAAAAAAAAAAAALAAAAAAAAAAAAEAAAACMAAAB3b3JkL19yZWxzL1BLAQIUAAoAAAAIAB1XsFwvyqK9BAEAAKEEAAAcAAAAAAAAAAAAAAAAAEwAAAB3b3JkL19yZWxzL2RvY3VtZW50LnhtbC5yZWxzUEsBAhQACgAAAAgAHVewXAD8rItCJQAAp5kCABEAAAAAAAAAAAAAAAAAigEAAHdvcmQvZG9jdW1lbnQueG1sUEsBAhQACgAAAAgAHVewXG3nziRqAwAA1xUAAA8AAAAAAAAAAAAAAAAA+yYAAHdvcmQvc3R5bGVzLnhtbFBLAQIUAAoAAAAAAB1XsFwAAAAAAAAAAAAAAAAJAAAAAAAAAAAAEAAAAJIqAABkb2NQcm9wcy9QSwECFAAKAAAACAAdV7BcQRhJvzcBAACDAgAAEQAAAAAAAAAAAAAAAAC5KgAAZG9jUHJvcHMvY29yZS54bWxQSwECFAAKAAAACAAdV7BcHVlxDIcCAAAgDgAAEgAAAAAAAAAAAAAAAAAfLAAAd29yZC9udW1iZXJpbmcueG1sUEsBAhQACgAAAAAAHVewXAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAQAAAA1i4AAF9yZWxzL1BLAQIUAAoAAAAIAB1XsFwfo5KW5gAAAM4CAAALAAAAAAAAAAAAAAAAAPouAABfcmVscy8ucmVsc1BLAQIUAAoAAAAIAB1XsFzSd/y3bQAAAHsAAAAbAAAAAAAAAAAAAAAAAAkwAAB3b3JkL19yZWxzL2Zvb3RlcjEueG1sLnJlbHNQSwECFAAKAAAACAAdV7Bc2Kop2+EBAADBBQAAEAAAAAAAAAAAAAAAAACvMAAAd29yZC9mb290ZXIxLnhtbFBLAQIUAAoAAAAIAB1XsFzAsnObowEAALgIAAATAAAAAAAAAAAAAAAAAL4yAABbQ29udGVudF9UeXBlc10ueG1sUEsBAhQACgAAAAgAHVewXFh52yKSAAAA5AAAABMAAAAAAAAAAAAAAAAAkjQAAGRvY1Byb3BzL2N1c3RvbS54bWxQSwECFAAKAAAACAAdV7Bc4vyd2pMAAADmAAAAEAAAAAAAAAAAAAAAAABVNQAAZG9jUHJvcHMvYXBwLnhtbFBLAQIUAAoAAAAIAB1XsFycicmRzgEAAK0GAAASAAAAAAAAAAAAAAAAABY2AAB3b3JkL2Zvb3Rub3Rlcy54bWxQSwECFAAKAAAACAAdV7Bc0nf8t20AAAB7AAAAHQAAAAAAAAAAAAAAAAAUOAAAd29yZC9fcmVscy9mb290bm90ZXMueG1sLnJlbHNQSwECFAAKAAAACAAdV7BcP0qOjcEBAACSBgAAEQAAAAAAAAAAAAAAAAC8OAAAd29yZC9lbmRub3Rlcy54bWxQSwECFAAKAAAACAAdV7Bc0nf8t20AAAB7AAAAHAAAAAAAAAAAAAAAAACsOgAAd29yZC9fcmVscy9lbmRub3Rlcy54bWwucmVsc1BLAQIUAAoAAAAIAB1XsFxNn8rKoQEAAHMFAAARAAAAAAAAAAAAAAAAAFM7AAB3b3JkL3NldHRpbmdzLnhtbFBLAQIUAAoAAAAIAB1XsFyLhjnExQEAAMYIAAARAAAAAAAAAAAAAAAAACM9AAB3b3JkL2NvbW1lbnRzLnhtbFBLAQIUAAoAAAAIAB1XsFzSd/y3bQAAAHsAAAAcAAAAAAAAAAAAAAAAABc/AAB3b3JkL19yZWxzL2NvbW1lbnRzLnhtbC5yZWxzUEsBAhQACgAAAAgAHVewXGPtXtYdAQAAQwMAABIAAAAAAAAAAAAAAAAAvj8AAHdvcmQvZm9udFRhYmxlLnhtbFBLAQIUAAoAAAAIAB1XsFzSd/y3bQAAAHsAAAAdAAAAAAAAAAAAAAAAAAtBAAB3b3JkL19yZWxzL2ZvbnRUYWJsZS54bWwucmVsc1BLBQYAAAAAGAAYAAMGAACzQQAAAAA=";
+  if(!b64)return;
+  const bin=atob(b64),arr=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+  const url=URL.createObjectURL(new Blob([arr],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+  const el=document.getElementById('skill-dl');
+  if(el)el.href=url;
+})();
+</script>
+</body>
+</html>
